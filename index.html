@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0810">
+<title>30 Years · Abhi &amp; Mamta</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500&family=Caveat:wght@500;600&family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500&family=Kalam:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bar: 4.5vh; --bar: 4.5dvh;
+    --ink: #0a0810;
+    --gold: #e9c48a;
+    --gold-hi: #fff1d2;
+    --ease: cubic-bezier(.2,.75,.15,1);
+    --spring: cubic-bezier(.34,1.45,.5,1);
+  }
+  body { --serif: "Cormorant Garamond", "Tiro Devanagari Hindi", Georgia, serif; --sans: "Outfit", "Mukta", system-ui, -apple-system, sans-serif; --hand: "Caveat", "Kalam", "Bradley Hand", cursive; --track: .38em; }
+  body.hi { --serif: "Tiro Devanagari Hindi", "Cormorant Garamond", serif; --sans: "Mukta", "Outfit", system-ui, sans-serif; --hand: "Kalam", "Caveat", cursive; --track: .06em; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; background: var(--ink); color: #fff; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--serif); }
+  button { font-family: var(--sans); color: #fff; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* ---------- reel ---------- */
+  .reel { position: relative; z-index: 1; height: 100vh; height: 100dvh; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .reel::-webkit-scrollbar { display: none; }
+  .scene { height: 100vh; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: calc(var(--bar) + 18px) 26px calc(var(--bar) + 40px) 30px; isolation: isolate; }
+  .bg { position: absolute; inset: -6%; z-index: 0; transform: scale(1.06); transition: transform 16s cubic-bezier(.25,.1,.25,1); background-size: cover; background-position: center; will-change: transform; }
+  .bg.photo { filter: blur(14px) saturate(1.2) brightness(.62); }
+  .scene.in .bg { transform: scale(1.2) translate3d(-1.5%, -2%, 0); }
+  .scene::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 80% 70% at 50% 45%, transparent 30%, rgba(6,4,12,.72) 100%), linear-gradient(transparent 55%, rgba(6,4,12,.55)); }
+
+  .content { position: relative; z-index: 3; text-align: center; width: 100%; max-width: 540px; display: flex; flex-direction: column; align-items: center; }
+  .rv { opacity: 0; transform: translate3d(0, 26px, 0); filter: blur(8px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease), filter 1.2s var(--ease); transition-delay: calc(var(--d, 0) * 1s); }
+  .scene.in .rv { opacity: 1; transform: none; filter: none; }
+
+  .w { display: inline-block; opacity: 0; transform: translate3d(0, .5em, 0); filter: blur(6px); }
+  .scene.in .w { animation: wIn 1s var(--ease) forwards; animation-delay: calc(var(--base, .6s) + var(--i) * 26ms); }
+  @keyframes wIn { to { opacity: 1; transform: none; filter: none; } }
+
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-family: var(--sans); font-weight: 400; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; line-height: 1.7; max-width: 100%; text-wrap: balance; }
+  body.hi .eyebrow { font-size: 14px; letter-spacing: .04em; }
+  .eyebrow::before, .eyebrow::after { content: ""; height: 1px; width: 0; background: linear-gradient(90deg, transparent, var(--gold)); transition: width 1.4s var(--ease) .5s; flex: none; }
+  .eyebrow::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+  .scene.in .eyebrow::before, .scene.in .eyebrow::after { width: 28px; }
+
+  h2 { font-size: clamp(32px, 8.6vw, 48px); font-weight: 500; font-style: italic; line-height: 1.04; letter-spacing: -.01em; margin-bottom: 14px; text-wrap: balance; text-shadow: 0 4px 30px rgba(10,6,20,.6); }
+  body.hi h2 { font-style: normal; font-weight: 400; font-size: clamp(28px, 7.6vw, 42px); line-height: 1.25; letter-spacing: 0; }
+  p { font-family: var(--serif); font-size: clamp(17px, 4.6vw, 20px); line-height: 1.5; max-width: 34ch; color: #f4ece4; text-wrap: pretty; text-shadow: 0 2px 16px rgba(10,6,20,.85); }
+  body.hi p { font-size: clamp(16px, 4.3vw, 19px); line-height: 1.75; }
+  .emoji { font-size: 76px; margin-bottom: 14px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.45)); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+  .quote { margin-top: 16px; font-family: "Tiro Devanagari Hindi", serif; font-style: italic; font-size: 17px; color: var(--gold-hi); opacity: .9; max-width: 30ch; }
+  .quote small { display: block; font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: .14em; color: rgba(255,255,255,.55); margin-top: 6px; }
+
+  /* ---------- polaroids ---------- */
+  .pwrap { perspective: 900px; margin-bottom: 20px; opacity: 0; transform: translate3d(0, 60px, 0) rotate(-9deg) scale(.9); transition: opacity 1s var(--ease) .15s, transform 1.5s var(--spring) .15s; }
+  .scene.in .pwrap { opacity: 1; transform: none; }
+  .polaroid { position: relative; width: min(64vw, 262px); background: #fbf8f2; padding: 9px 9px 0; border-radius: 2px;
+    box-shadow: 0 1px 0 #fff inset, 0 2px 4px rgba(20,10,30,.25), 0 22px 50px -10px rgba(10,5,25,.75);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(var(--r, -2.5deg)); transition: transform .5s var(--ease); transform-style: preserve-3d;
+    background-image: linear-gradient(135deg, rgba(255,255,255,.6), transparent 40%), radial-gradient(circle at 70% 90%, #efe7da, #fbf8f2 60%); }
+  .polaroid.wide { width: min(82vw, 390px); }
+  .polaroid::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; margin-left: -46px; transform: rotate(3deg); background: rgba(255,248,225,.55); backdrop-filter: blur(2px); box-shadow: 0 1px 3px rgba(0,0,0,.15); z-index: 2; }
+  .polaroid .ph { position: relative; overflow: hidden; background: #2a2530; aspect-ratio: 4/3.4; }
+  .polaroid.wide .ph { aspect-ratio: 3/2; }
+  .polaroid img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+    filter: sepia(.7) brightness(1.9) contrast(.45) saturate(.2) blur(3px); transform: scale(1.06);
+    transition: filter 3.6s cubic-bezier(.3,.1,.3,1) .7s, transform 9s ease-out .7s; }
+  .scene.in .polaroid img { filter: sepia(.08) contrast(1.04) saturate(1.06); transform: scale(1); }
+  .polaroid .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.22), transparent 35%, transparent 70%, rgba(255,255,255,.08)); pointer-events: none; }
+  .polaroid .cap { font-family: var(--hand); color: #3a3140; font-size: 22px; line-height: 1.1; padding: 10px 4px 13px; text-align: center; transform: rotate(-1deg); }
+  body.hi .polaroid .cap { font-size: 18px; }
+  /* stack of several photos: tap to flip through */
+  .stack { display: grid; cursor: pointer; }
+  .stack .polaroid { grid-area: 1 / 1; transition: transform .6s var(--spring), opacity .4s; }
+  .stack .polaroid:nth-last-child(2) { --r: 4deg; translate: 10px 6px; }
+  .stack .polaroid:nth-last-child(3) { --r: -7deg; translate: -12px 10px; }
+  .stack .polaroid:nth-last-child(n+4) { opacity: 0; }
+  .stack .polaroid.out { transform: translate3d(120%, -10%, 0) rotate(22deg); opacity: 0; }
+  .stack-hint { font-family: var(--sans); font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: rgba(255,255,255,.55); margin: -8px 0 12px; }
+
+  /* ---------- poem ---------- */
+  .poem { display: flex; flex-direction: column; gap: 12px; max-width: 34ch; }
+  .pl .h { font-family: "Tiro Devanagari Hindi", serif; font-size: clamp(18px, 4.9vw, 22px); line-height: 1.5; color: #fff4e6; text-shadow: 0 2px 16px rgba(10,6,20,.85); }
+  .pl .e { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; line-height: 1.35; color: rgba(255,240,220,.62); margin-top: 1px; }
+  body.hi .pl .e { display: none; }
+  .poem-sig { margin-top: 14px; font-family: "Kalam", cursive; font-size: 22px; color: var(--gold); }
+
+  /* ---------- aurora ---------- */
+  .aurora { position: absolute; left: -30%; right: -30%; top: -12%; height: 62%; z-index: 1; pointer-events: none; mix-blend-mode: screen; filter: blur(26px) saturate(1.3); opacity: 0; transition: opacity 4s ease .4s; }
+  .scene.in .aurora { opacity: .9; }
+  .aurora i { position: absolute; left: 0; right: 0; height: 34%; border-radius: 50%;
+    background: linear-gradient(90deg, transparent 4%, rgba(61,255,168,.0) 10%, rgba(61,255,168,.85) 32%, rgba(42,209,201,.75) 55%, rgba(155,107,255,.55) 78%, transparent 96%);
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 7px, rgba(0,0,0,.45) 7px 12px, #000 12px 15px, rgba(0,0,0,.2) 15px 22px);
+            mask-image: repeating-linear-gradient(90deg, #000 0 7px, rgba(0,0,0,.45) 7px 12px, #000 12px 15px, rgba(0,0,0,.2) 15px 22px);
+    animation: sway 13s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1) { top: 18%; transform: rotate(-8deg); }
+  .aurora i:nth-child(2) { top: 36%; height: 26%; opacity: .7; animation-duration: 17s; animation-delay: -6s; transform: rotate(6deg); }
+  .aurora i:nth-child(3) { top: 6%; height: 22%; opacity: .5; animation-duration: 21s; animation-delay: -11s; filter: hue-rotate(40deg); }
+  @keyframes sway {
+    0%   { transform: translate3d(-8%, 0, 0) rotate(-8deg) scaleY(.8) skewX(-12deg); }
+    50%  { transform: translate3d(4%, 6%, 0) rotate(-2deg) scaleY(1.25) skewX(8deg); }
+    100% { transform: translate3d(10%, -4%, 0) rotate(-10deg) scaleY(.9) skewX(-4deg); }
+  }
+
+  /* ---------- chrome ---------- */
+  .bar { position: fixed; left: 0; right: 0; height: var(--bar); background: #050308; z-index: 40; pointer-events: none; }
+  .bar.top { top: 0; } .bar.bot { bottom: 0; }
+  .grain { position: fixed; inset: -50%; z-index: 30; pointer-events: none; opacity: .06; mix-blend-mode: overlay; animation: grain 1s steps(6) infinite;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  @keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+  canvas#amb { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
+  canvas#fx  { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }
+
+  .hud { position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: var(--bar); min-height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-family: var(--sans); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.72); opacity: 0; transform: translateY(-6px); transition: opacity 1.2s, transform 1.2s var(--ease); pointer-events: none; font-variant-numeric: tabular-nums; }
+  body.hi .hud { letter-spacing: .04em; font-size: 13px; }
+  .hud.on { opacity: 1; transform: none; }
+  .hud .r { display: flex; gap: 8px; align-items: center; }
+  .hud #stars { color: var(--gold); letter-spacing: .12em; transition: transform .4s var(--spring); margin-right: 2px; }
+  .hud #stars.bump { transform: scale(1.35); }
+  .hud button, .langbtn { pointer-events: auto; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 4px 10px; font-size: 11px; letter-spacing: .06em; transition: background .25s, transform .2s; }
+  .hud button:hover { background: rgba(255,255,255,.14); }
+  .hud button:active { transform: scale(.95); }
+  .progress { position: fixed; z-index: 50; bottom: var(--bar); left: 0; height: 1px; width: 100%; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-hi)); transform-origin: left; transform: scaleX(0); transition: transform 1s var(--ease); box-shadow: 0 0 10px var(--gold); }
+
+  /* timeline rail */
+  .rail { position: fixed; z-index: 35; left: 11px; top: calc(var(--bar) + 8%); bottom: calc(var(--bar) + 10%); width: 14px; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+  .rail.on { opacity: 1; pointer-events: auto; }
+  .rail::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.14); }
+  .rail .fill { position: absolute; left: 6px; top: 0; width: 1px; height: 0; background: linear-gradient(var(--gold-hi), var(--gold)); box-shadow: 0 0 8px var(--gold); transition: height 1s var(--ease); }
+  .rail .dot { position: absolute; left: 3px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #2a2236; border: 1px solid rgba(255,255,255,.35); transition: all .5s var(--spring); cursor: pointer; padding: 0; }
+  .rail .dot::after { content: ""; position: absolute; inset: -8px; }
+  .rail .dot.past { background: var(--gold); border-color: var(--gold); }
+  .rail .dot.cur { transform: scale(1.7); background: var(--gold-hi); box-shadow: 0 0 10px 2px rgba(233,196,138,.8); }
+  .rail .lbl { position: absolute; left: 18px; margin-top: -8px; font-family: var(--sans); font-size: 10px; letter-spacing: .1em; color: var(--gold-hi); white-space: nowrap; opacity: 0; transform: translateX(-4px); transition: all .5s var(--ease); pointer-events: none; text-shadow: 0 1px 6px #000; }
+  .rail .lbl { display: none; }
+
+  .hint { position: absolute; bottom: calc(var(--bar) + 10px); left: 0; right: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: var(--sans); font-size: 10px; letter-spacing: .4em; text-transform: uppercase; color: rgba(255,255,255,.6); cursor: pointer; opacity: 0; transition: opacity 1s 2.4s; background: none; border: 0; margin: 0 auto; }
+  body.hi .hint { letter-spacing: .08em; font-size: 12px; }
+  .scene.in .hint { opacity: 1; }
+  .hint.hidden { display: none; }
+  .hint svg { width: 18px; height: 18px; animation: chev 2.2s ease-in-out infinite; }
+  @keyframes chev { 0%,100% { transform: translateY(4px); opacity: .4; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+  /* ---------- intro ---------- */
+  .intro .bg { background: radial-gradient(ellipse 120% 70% at 50% 110%, #3a1d3f 0%, transparent 60%), radial-gradient(circle at 50% 30%, #1d1838 0%, #0a0810 70%); }
+  .moon { position: absolute; z-index: 1; top: 14%; right: 14%; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 38% 38%, #fffaf0, #e9dcc4 60%, #c9b896); box-shadow: 0 0 60px 18px rgba(255,240,210,.18), 0 0 160px 60px rgba(200,180,255,.08); opacity: 0; transform: translateY(20px); transition: opacity 3s ease .3s, transform 5s var(--ease) .3s; }
+  .intro.in .moon { opacity: .9; transform: none; }
+  .intro .sub { font-family: var(--sans); font-weight: 300; letter-spacing: var(--track); font-size: 11px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  body.hi .intro .sub { font-size: 15px; }
+  .intro h1 { font-size: clamp(48px, 14vw, 86px); font-weight: 400; font-style: italic; letter-spacing: -.02em; line-height: 1; margin: 0 0 6px; }
+  body.hi .intro h1 { font-style: normal; letter-spacing: 0; font-size: clamp(46px, 13vw, 78px); line-height: 1.3; }
+  .intro h1 .ch { display: inline-block; opacity: 0; transform: translateY(.35em) rotate(4deg); filter: blur(10px); }
+  .intro.in h1 .ch { animation: chIn 1.4s var(--ease) forwards, glowPulse 6s ease-in-out infinite; animation-delay: calc(.5s + var(--i) * 60ms), calc(2.5s + var(--i) * 120ms); }
+  @keyframes chIn { to { opacity: 1; transform: none; filter: none; } }
+  .shimmer { color: #f8ead0; text-shadow: 0 0 28px rgba(233,196,138,.45), 0 2px 30px rgba(10,6,20,.6); }
+  @keyframes glowPulse { 0%,100% { color: #f8ead0; } 50% { color: #fff; text-shadow: 0 0 22px rgba(255,225,170,.9), 0 0 50px rgba(233,196,138,.5); } }
+  .years { font-family: var(--sans); font-weight: 300; font-size: 13px; letter-spacing: .35em; color: rgba(255,255,255,.6); margin-top: 14px; font-variant-numeric: tabular-nums; }
+  .langpick { display: inline-flex; margin-top: 30px; padding: 3px; border-radius: 30px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); }
+  .langpick button { background: none; border: 0; border-radius: 24px; padding: 7px 16px; font-size: 13px; color: rgba(255,255,255,.65); transition: background .3s, color .3s; }
+  .langpick button[aria-pressed="true"] { background: rgba(233,196,138,.22); color: #fff; }
+  .langpick button:last-child { font-family: "Mukta", sans-serif; }
+  .begin { position: relative; margin-top: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(233,196,138,.55); padding: 15px 40px; font-size: 13px; font-weight: 400; letter-spacing: var(--track); text-transform: uppercase; border-radius: 40px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 10px 30px -10px rgba(233,196,138,.4); transition: background .3s, transform .25s var(--spring), box-shadow .3s; overflow: hidden; }
+  body.hi .begin { font-size: 17px; padding: 12px 40px; }
+  .begin::before { content: ""; position: absolute; inset: 0; border-radius: inherit; animation: ring 2.6s ease-out infinite; }
+  .begin::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent); animation: sweep 3.8s ease-in-out infinite 2s; }
+  .begin:hover { background: rgba(233,196,138,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 14px 40px -10px rgba(233,196,138,.6); }
+  .begin:active { transform: scale(.96); }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(233,196,138,.45); } 100% { box-shadow: 0 0 0 18px rgba(233,196,138,0); } }
+  @keyframes sweep { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+  .tiny { margin-top: 22px; font-family: var(--hand); font-size: 22px; color: rgba(255,255,255,.65); }
+
+  /* ---------- games ---------- */
+  .arena { position: relative; width: min(84vw, 400px); height: min(40vh, 320px); height: min(40dvh, 320px); border-radius: 22px; overflow: hidden; margin: 14px auto 10px; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    background: rgba(10,8,20,.55); border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 60px -20px rgba(0,0,0,.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .arena.walk { height: min(46vh, 360px); height: min(46dvh, 360px); background: #0a0810; }
+  .walkcv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
+  .arena.flex { display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 14px; }
+  .arena.sky { background: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 72% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 44% 34%, #fffd, transparent), radial-gradient(1px 1px at 86% 48%, #fffa, transparent), radial-gradient(1px 1px at 26% 62%, #fff8, transparent), radial-gradient(1px 1px at 60% 70%, #fff9, transparent),
+      linear-gradient(#040815, #0a2236 55%, #0d3a33 85%, #07150f); }
+  .arena.sky .aurora { height: 90%; top: -10%; filter: blur(16px); opacity: .9; }
+  .arena.sky .treeline { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 1; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'><path fill='%23030806' d='M0 60V38l8-14 6 12 7-22 7 20 5-10 8 18 9-28 8 24 6-12 7 16 8-26 8 22 6-8 9 14 7-22 8 18 5-6 8 12 9-30 8 26 6-14 7 18 8-20 7 16 6-8 8 14 9-24 7 20 8-12 6 10 8-22 9 24 6-10 7 12 8-18 7 16 9-26 8 22 6-8 8 14 7-20 8 18 6-10 9 14 8-22 7 18 9-26 8 22 6-10 8 14 7-20 9 24 6-12 7 16V60z'/></svg>") bottom/100% 100% no-repeat; }
+  .arena.ice { background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.75), transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(170,210,235,.6), transparent 60%), linear-gradient(170deg, #eaf6fc, #a9d2e8 60%, #86b9d6); color: #12263a; border-color: rgba(255,255,255,.6); }
+  .arena.sea { background: linear-gradient(#ffb47a, #f2706f 38%, #8f4a86 60%, #2a3a7a 61%, #13305e 78%, #0a2249); }
+  .status { font-family: var(--sans); font-weight: 400; font-size: 13px; letter-spacing: .06em; min-height: 22px; color: rgba(255,255,255,.88); text-shadow: 0 2px 10px rgba(0,0,0,.6); transition: color .3s; }
+  body.hi .status { font-size: 15px; letter-spacing: 0; }
+  .status.win { color: var(--gold); }
+  .startbtn, .bigbtn { font-weight: 400; border-radius: 40px; padding: 14px 30px; font-size: 15px; letter-spacing: .08em; touch-action: manipulation; transition: transform .2s var(--spring), background .3s; }
+  .startbtn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 6; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); letter-spacing: var(--track); text-transform: uppercase; font-size: 13px; animation: ring 2.4s ease-out infinite; }
+  body.hi .startbtn { font-size: 17px; }
+  .startbtn:hover { background: rgba(255,255,255,.2); }
+  .startbtn:active { transform: translate(-50%,-50%) scale(.94); }
+  .bigbtn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .bigbtn:active { transform: scale(.93); }
+  .bigbtn:disabled { opacity: .55; }
+
+  .orb { position: absolute; z-index: 3; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; cursor: pointer;
+    background: radial-gradient(circle, rgba(240,255,235,.95) 0 8%, rgba(120,255,190,.75) 22%, rgba(30,200,150,.35) 45%, transparent 68%);
+    animation: orbIn .5s var(--spring), orbDrift 2.4s ease-in-out infinite alternate; transition: opacity .35s; }
+  .orb.fade { opacity: 0; }
+  .orb.pop { animation: orbPop .45s ease-out forwards; pointer-events: none; }
+  .orb.pop::after { content: ""; position: absolute; inset: 10%; border-radius: 50%; border: 2px solid rgba(140,255,200,.9); animation: ringOut .5s ease-out forwards; }
+  @keyframes orbIn { from { transform: scale(.1); opacity: 0; } }
+  @keyframes orbDrift { from { translate: -4px 3px; } to { translate: 5px -6px; } }
+  @keyframes orbPop { to { transform: scale(1.9); opacity: 0; } }
+  @keyframes ringOut { to { transform: scale(2.2); opacity: 0; } }
+
+  .person { font-size: 82px; line-height: 1; transition: transform .45s var(--spring); filter: drop-shadow(0 8px 14px rgba(20,40,60,.35)); }
+  .person.jiggle { animation: jig .35s; }
+  @keyframes jig { 0%,100% { rotate: 0deg; } 25% { rotate: -6deg; } 75% { rotate: 6deg; } }
+  .laytxt { font-family: var(--sans); font-size: 14px; min-height: 36px; padding: 0 10px; text-align: center; }
+  .thermo { width: 78%; height: 8px; border-radius: 8px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .thermo b { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #6ec6ff, #ffd58a 70%, #ff8a5c); transition: width .5s var(--ease); }
+
+  .hole { position: relative; width: 140px; height: 38px; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #0b3550, #072033 70%); box-shadow: inset 0 6px 12px rgba(0,0,0,.6), 0 2px 0 rgba(255,255,255,.8), 0 -2px 6px rgba(80,120,150,.4); overflow: hidden; }
+  .hole .rip { position: absolute; left: 50%; top: 50%; width: 30px; height: 10px; margin: -5px 0 0 -15px; border-radius: 50%; border: 1px solid rgba(180,230,255,.5); animation: rip 2.4s ease-out infinite; }
+  .hole .rip:nth-child(2) { animation-delay: 1.2s; }
+  .hole.splash .rip { animation-duration: .6s; border-color: rgba(220,245,255,.95); }
+  @keyframes rip { from { transform: scale(.4); opacity: 1; } to { transform: scale(4); opacity: 0; } }
+  .bob { font-size: 50px; line-height: 1; margin-bottom: -10px; animation: idle 2.2s ease-in-out infinite; position: relative; z-index: 2; }
+  .bob.dip { animation: dip .28s ease-in-out infinite alternate; }
+  @keyframes idle { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
+  @keyframes dip { from { transform: translateY(6px) rotate(-8deg); } to { transform: translateY(18px) rotate(6deg) scale(.94); } }
+  .fishjump { position: absolute; left: 50%; top: 40%; font-size: 40px; pointer-events: none; animation: jump 1s cubic-bezier(.3,.6,.4,1) forwards; }
+  @keyframes jump { 0% { transform: translate(-50%, 30px) rotate(-30deg) scale(.6); opacity: 0; } 30% { opacity: 1; } 60% { transform: translate(-10%, -70px) rotate(20deg) scale(1); } 100% { transform: translate(40%, 20px) rotate(70deg) scale(.8); opacity: 0; } }
+
+  .sea .sunball { position: absolute; left: 62%; top: 44%; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, #fff6d8, #ffc173 60%, #ff8f5c); box-shadow: 0 0 60px 20px rgba(255,170,100,.5); }
+  .sea .waves { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 1;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='16' viewBox='0 0 120 16'><path d='M0 8 Q15 2 30 8 T60 8 T90 8 T120 8' fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='1.5'/></svg>") repeat; animation: waves 6s linear infinite; }
+  @keyframes waves { to { background-position: 120px 16px; } }
+  .sea .glint { position: absolute; left: 62%; margin-left: 35px; translate: -50% 0; top: 61%; bottom: 0; width: 60px; z-index: 1; background: repeating-linear-gradient(transparent 0 5px, rgba(255,210,150,.55) 5px 7px); -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000, transparent); mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000, transparent); animation: glint 1.6s steps(4) infinite; }
+  @keyframes glint { to { background-position: 0 7px; } }
+  .rope { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .kite { position: absolute; left: 50%; bottom: 10%; z-index: 3; font-size: 50px; line-height: 1; margin-left: -25px; transition: transform .18s linear; will-change: transform; }
+  .kite span { display: inline-block; animation: chute 3s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes chute { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+  .boat { position: absolute; bottom: 4%; left: 50%; z-index: 3; font-size: 34px; margin-left: -17px; animation: rock 3s ease-in-out infinite; }
+  @keyframes rock { 0%,100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-3px); } }
+  .altitude { position: absolute; top: 10px; right: 14px; z-index: 4; font-family: var(--sans); font-weight: 500; font-size: 20px; font-variant-numeric: tabular-nums; text-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  .tapnote { position: absolute; top: 14px; left: 14px; z-index: 4; font-family: var(--sans); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+
+  /* ---------- finale ---------- */
+  .finale .bg { inset: 0; transform: none !important; background: linear-gradient(180deg, #120f2e 0%, #3b1f55 22%, #8a3a6e 42%, #e0626a 56%, #ffab6b 62%, #ffd49a 64.5%); }
+  .finale::after { background: radial-gradient(ellipse 90% 60% at 50% 40%, transparent 40%, rgba(10,6,20,.55) 100%); }
+  .scenery { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .sun { position: absolute; left: 50%; top: 64%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: radial-gradient(circle, #fffbe8 0%, #ffe2a0 35%, #ffad62 70%, #ff8a55 100%); box-shadow: 0 0 80px 30px rgba(255,170,100,.55), 0 0 240px 120px rgba(255,120,90,.3); transform: translateY(-120px); transition: transform 14s cubic-bezier(.3,.1,.3,1); }
+  .finale.in .sun { transform: translateY(-30px); }
+  .cloud { position: absolute; height: 18px; border-radius: 50%; background: rgba(255,150,170,.55); filter: blur(6px); animation: drift 60s linear infinite; }
+  @keyframes drift { from { translate: -20vw 0; } to { translate: 20vw 0; } }
+  .sea2 { position: absolute; left: 0; right: 0; top: 64%; bottom: 0; overflow: hidden; background: linear-gradient(#c45a76, #5a2f6a 30%, #23214d 70%, #121433); }
+  .sea2::before { content: ""; position: absolute; left: 50%; top: 0; width: 220px; margin-left: -110px; height: 70%; background: repeating-linear-gradient(transparent 0 4px, rgba(255,220,160,.75) 4px 6px, transparent 6px 11px); -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000 10%, transparent 75%); mask-image: radial-gradient(ellipse 50% 100% at 50% 0, #000 10%, transparent 75%); animation: glint 1.8s steps(5) infinite; }
+  .sea2::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='14'><path d='M0 7 Q20 2 40 7 T80 7 T120 7 T160 7' fill='none' stroke='%23ffd6b0' stroke-opacity='.14'/></svg>"); animation: waves 9s linear infinite; }
+  .village { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30%; }
+  .village .win { fill: #2c2138; transition: fill 1.2s ease, filter 1.2s ease; }
+  .village .win.lit { fill: #ffd27a; filter: url(#glow); }
+  .finale .content { margin-top: -8vh; }
+  .lights-wrap { display: flex; flex-direction: column; align-items: center; }
+  .lights { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; width: min(84vw, 350px); margin-top: 16px; padding: 14px; border-radius: 20px; touch-action: none; user-select: none; -webkit-user-select: none;
+    background: rgba(20,10,35,.32); border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 20px 50px -20px rgba(20,5,40,.8); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2); }
+  .cell { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.28); display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-size: 9px; letter-spacing: .02em; color: rgba(255,255,255,.55); transition: background .5s, box-shadow .5s, border-color .5s, color .5s, transform .4s var(--spring); font-variant-numeric: tabular-nums; }
+  .cell:hover { border-color: rgba(255,255,255,.6); }
+  .cell.on { background: radial-gradient(circle at 50% 40%, #fff6d0, #ffc56e 55%, #ff9a4a); color: #5a2a00; box-shadow: 0 0 16px 2px rgba(255,180,90,.8), 0 0 40px 6px rgba(255,150,80,.3); border-color: #fff3d0; transform: scale(1.08); }
+  .finale h2 { margin-bottom: 4px; }
+  .lhint { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; color: rgba(255,255,255,.75); }
+  body.hi .lhint { font-size: 15px; letter-spacing: 0; }
+  .reveal { display: none; text-align: center; }
+  .reveal.show { display: flex; flex-direction: column; align-items: center; }
+  .today { font-family: var(--sans); font-size: 11px; letter-spacing: var(--track); text-transform: uppercase; color: var(--gold-hi); margin-bottom: 6px; animation: fadeUp 1.2s var(--ease) .2s both; }
+  body.hi .today { font-size: 15px; }
+  .big { font-family: "Cormorant Garamond", serif; font-size: clamp(100px, 30vw, 170px); font-weight: 500; font-style: italic; line-height: .85; letter-spacing: -.04em; margin-bottom: 4px;
+    background: linear-gradient(175deg, #fffaf0 10%, #ffe0a0 45%, #e9a85a 80%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 30px rgba(255,170,90,.55)); animation: bigIn 2.2s var(--ease) both; }
+  @keyframes bigIn { from { opacity: 0; transform: scale(.6); filter: blur(20px) drop-shadow(0 0 0 transparent); letter-spacing: .3em; } }
+  .days { font-family: var(--sans); font-weight: 300; font-size: 13px; letter-spacing: .12em; color: var(--gold-hi); margin-bottom: 16px; animation: fadeUp 1.2s var(--ease) .8s both; font-variant-numeric: tabular-nums; }
+  .days b { font-weight: 500; font-size: 18px; letter-spacing: .04em; }
+  body.hi .days { font-size: 15px; letter-spacing: 0; }
+  .reveal .msg { font-style: italic; font-size: clamp(17px, 4.6vw, 20px); }
+  body.hi .reveal .msg { font-style: normal; }
+  .reveal .msg .w { animation: wIn 1s var(--ease) forwards; animation-delay: calc(1.3s + var(--i) * 45ms); }
+  .reveal .msg { text-shadow: 0 2px 18px rgba(40,10,40,.9), 0 0 2px rgba(40,10,40,.6); }
+  .sign { margin-top: 16px; font-family: var(--hand); font-size: 30px; color: #fff6e4; text-shadow: 0 2px 14px rgba(60,10,40,.95), 0 0 3px rgba(60,10,40,.8); animation: fadeUp 1.4s var(--ease) both; animation-delay: var(--sd, 4s); }
+  .heartbtn { margin-top: 20px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.5); padding: 13px 28px; border-radius: 40px; font-size: 14px; letter-spacing: .12em; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .25s var(--spring), background .3s; animation: fadeUp 1.4s var(--ease) both; animation-delay: calc(var(--sd, 4s) + .6s); }
+  body.hi .heartbtn { font-size: 16px; letter-spacing: 0; }
+  .heartbtn:hover { background: rgba(255,255,255,.2); }
+  .heartbtn:active { transform: scale(.94); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } }
+
+  @media (max-height: 700px) {
+    .polaroid { width: min(54vw, 220px); } .polaroid.wide { width: min(76vw, 330px); }
+    p { font-size: 16px; } h2 { font-size: 30px; margin-bottom: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .3s !important; }
+    .reel { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="amb" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="bar top"></div><div class="bar bot"></div>
+<div class="hud" id="hud"><span id="yearHud"></span><span class="r"><span id="stars">★ 0/6</span><button id="langHud" aria-label="Switch language">हिं</button><button id="mute" aria-label="Toggle music">♪</button></span></div>
+<nav class="rail" id="rail" aria-label="Timeline"><div class="fill" id="railFill"></div></nav>
+<div class="progress" id="prog"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main class="reel" id="reel"></main>
+
+<script>
+/* =====================================================
+   EDIT THIS PART
+   Every text can be { en: "...", hi: "..." }.
+   ===================================================== */
+const CFG = {
+  title: { en: "Abhi & Mamta", hi: "अभि & ममता" },
+  from:  { en: "Vatsal & Harshal", hi: "वत्सल और हर्षल" },
+  married: [1996, 12, 7],                          // year, month, day
+  finalMessage: {
+    en: "Thirty years, and you still turn every winter, every storm and every wild idea into an adventure. Thank you for showing us what teamwork and love look like. Happy 30th anniversary, Mom and Dad. We love you.",
+    hi: "तीस साल, और आज भी आप हर सर्दी, हर तूफ़ान और हर अनोखे आइडिया को एक एडवेंचर बना देते हैं। हमें ये दिखाने के लिए शुक्रिया कि टीमवर्क और प्यार असल में कैसे दिखते हैं। शादी की 30वीं सालगिरह मुबारक हो, मम्मी-पापा। हम आपसे बहुत प्यार करते हैं।"
+  }
+};
+
+// Photos from Dad's blog are resized on the fly so they load fast. Local photos go in the anniversary-photos folder.
+// If a photo fails to load, the emoji shows instead.
+const IMG = id => `https://static.wixstatic.com/media/${id}/v1/fit/w_1400,h_1400,q_82/${id}`;
+
+// A chapter = one scene on the timeline.
+//   photo / photos: one picture, or a list of { src, caption } to flip through
+//   wide: true -> landscape print     pos: "x% y%" -> which part of the photo to keep
+//   game: "aurora" | "layers" | "fish" | "sail"  -> adds a mini-game right after it
+//   fx:   "stars" | "snow" | "bokeh" | "dust"     -> ambient particles;  aurora: true -> northern lights
+//   poem: [[hindi, english], ...] -> verse layout
+const CHAPTERS = [
+  { year: "1972", place: { en: "Gaya, Bihar", hi: "गया, बिहार" }, emoji: "🏡", theme: ["#3a2418", "#9a6a3c"], fx: "dust",
+    title: { en: "A boy called Guddu", hi: "गुड्डू नाम का एक लड़का" },
+    text: { en: "25 February 1972, Gaya. A modest home: his father worked at Magadh University in Bodh Gaya, his mother taught at a primary school. Everyone called him Guddu, which Dad says is probably the superlative of “good”.",
+            hi: "25 फ़रवरी 1972, गया। एक साधारण-सा घर: पिताजी बोधगया की मगध यूनिवर्सिटी में काम करते थे, माँ प्राइमरी स्कूल में पढ़ाती थीं। सब उन्हें गुड्डू बुलाते थे, पापा कहते हैं शायद ये “गुड” की सुपरलेटिव डिग्री है।" } },
+
+  { year: { en: "1980s", hi: "1980 का दशक" }, place: { en: "Gaya College", hi: "गया कॉलेज" }, emoji: "🦘", theme: ["#2a2a3e", "#6a5a8e"], fx: "bokeh",
+    title: { en: "The kangaroo jump", hi: "कंगारू जंप" },
+    text: { en: "At school he jumped straight from Class II to Class VI. He has never told us the full story. Then came Gaya College: Zoology, Botany and honours in Chemistry. No luxuries, but plenty of strength for whatever came next.",
+            hi: "स्कूल में वो सीधे दूसरी कक्षा से छठी में पहुँच गए। पूरी कहानी आज तक नहीं सुनाई। फिर आया गया कॉलेज: ज़ूलॉजी, बॉटनी और केमिस्ट्री ऑनर्स। सुख-सुविधाएँ कम थीं, पर आगे की हर चुनौती के लिए हिम्मत भरपूर थी।" } },
+
+  // EDIT: add how they actually met. Dad's poem says the journey started in the lanes of Gaya, around 1989.
+  { year: { en: "Around 1989", hi: "लगभग 1989" }, place: { en: "Gaya", hi: "गया" }, emoji: "💞", theme: ["#3a1830", "#a0506e"], fx: "bokeh",
+    title: { en: "The crooked lanes of Gaya", hi: "गया की आड़ी-तिरछी गलियाँ" },
+    text: { en: "This is where it began. In Dad's own words, the journey started in the winding little lanes of Gaya. By his count, by December 2019 you had been together for thirty years.",
+            hi: "यहीं से सब शुरू हुआ। पापा के अपने शब्दों में, ये सफ़र गया की आड़ी-तिरछी गलियों से शुरू हुआ था। उनके हिसाब से दिसंबर 2019 तक आपके साथ के तीस साल पूरे हो चुके थे।" },
+    quote: "‘गया’ की आड़ी तिरछी गलियों से शुरू किया ये सफ़र" },
+
+  { year: { en: "7 December 1996", hi: "7 दिसंबर 1996" }, emoji: "💍", photo: "anniversary-photos/TBP/web/1996.jpg", caption: { en: "the beginning of forever", hi: "हमेशा की शुरुआत" }, theme: ["#3a2030", "#c98a6a"], fx: "dust",
+    title: { en: "Forever, officially", hi: "हमेशा के लिए, आधिकारिक तौर पर" },
+    text: { en: "You got married. Nobody knew yet that this story would one day include northern lights, ice hotels and a very fluffy husky.",
+            hi: "आपकी शादी हुई। तब किसे पता था कि इस कहानी में एक दिन नॉर्दर्न लाइट्स, बर्फ़ के होटल और एक बहुत ही फ़्लफ़ी हस्की भी होंगे।" } },
+
+  // EDIT: check names and years
+  { year: "1997", emoji: "🏠", photo: "anniversary-photos/TBP/web/1997.jpg", caption: { en: "one more year, together", hi: "एक और साल, साथ-साथ" }, theme: ["#26364a", "#8e9c73"], fx: "bokeh",
+    title: { en: "The story keeps one ordinary year", hi: "एक साधारण साल भी कहानी बन गया" },
+    text: { en: "Not every frame needs a dramatic event. Some years simply hold a family together, and that becomes the whole adventure.",
+            hi: "हर फ़ोटो में कोई बड़ा वाकया होना ज़रूरी नहीं। कुछ साल बस परिवार को साथ रखते हैं, और वही पूरी यात्रा बन जाते हैं।" } },
+  { year: "1998", emoji: "🌾", photo: "anniversary-photos/TBP/web/1998.jpg", caption: { en: "family in 1998", hi: "1998 में परिवार" }, theme: ["#3e4a32", "#b88e5d"], fx: "dust",
+    title: { en: "Growing into the dream", hi: "सपने में साथ बढ़ते हुए" },
+    text: { en: "A little more of the world enters the frame. The hands stay familiar; the future does not.",
+            hi: "दुनिया का थोड़ा और हिस्सा फ़ोटो में आ गया। हाथ परिचित रहे; भविष्य अनजान था।" } },
+  { year: "1999", emoji: "☀️", photo: "anniversary-photos/TBP/web/1999.jpg", caption: { en: "a summer moment", hi: "एक गर्मियों की याद" }, theme: ["#34515a", "#c58c59"], fx: "dust",
+    title: { en: "A thousand small suns", hi: "हज़ार छोटी-छोटी धूपें" },
+    text: { en: "Before everything became a tradition, the ordinary days were already writing it.",
+            hi: "इससे पहले कि सब परंपरा बन जाए, साधारण दिनों में ही कहानी लिखी जा रही थी।" } },
+  { year: "2000", emoji: "🎆", photo: "anniversary-photos/TBP/web/2000.jpg", caption: { en: "the year 2000", hi: "साल 2000" }, theme: ["#182f51", "#76649b"], fx: "bokeh",
+    title: { en: "Harshal arrived", hi: "हर्षल का आगमन" },
+    text: { en: "A new century began, and Harshal joined Mom and Dad as your first son. Home became a little noisier and a lot more loved.",
+            hi: "नया सदी का पहला साल आया और हर्षल माँ-पापा के पास नए-नवेले बड़े भाई बनकर आए। घर पहले से थोड़ा ज़्यादा शरारती और बहुत ज़्यादा प्यार भरा हो गया।" } },
+  { year: "2001", emoji: "🏡", photo: "anniversary-photos/TBP/web/2001.jpg", caption: { en: "at home", hi: "घर पर" }, theme: ["#26343b", "#78948a"], fx: "bokeh",
+    title: { en: "Home found a shape", hi: "घर ने अपना रूप पाया" },
+    text: { en: "The next chapter was not a place on a map. It was a sofa, a laugh and everyone fitting close.",
+            hi: "अगला अध्याय नक्शे पर कोई जगह नहीं थी। वह एक सोफ़ा, एक हँसी और सबके पास-पास था।" } },
+  { year: "2002", emoji: "🤍", photo: "anniversary-photos/TBP/web/2002.jpg", caption: { en: "another page", hi: "एक और पन्ना" }, theme: ["#3b2c42", "#9a7b88"], fx: "dust",
+    title: { en: "Growing together", hi: "साथ-साथ बढ़ते हुए" },
+    text: { en: "Even when the plans changed, the family kept moving forward together.",
+            hi: "भले ही योजनाएँ बदलती रही हों, परिवार साथ-साथ आगे बढ़ता रहा।" } },
+  { year: "2003", emoji: "🌅", photo: "anniversary-photos/TBP/web/2003.jpg", caption: { en: "watching the sunset", hi: "सूरज ढलते हुए" }, theme: ["#4b3045", "#dd9067"], fx: "dust",
+    title: { en: "Chasing the horizon", hi: "क्षितिज के पीछे" },
+    text: { en: "The sun went down, but nobody hurried home. That has always been your way.",
+            hi: "सूरज डूब गया, फिर भी सबने जाने की जल्दी नहीं की। यही हमेशा आपका तरीका रहा है।" } },
+  { year: "2004", emoji: "📸", photo: "anniversary-photos/TBP/web/2004.jpg", caption: { en: "2004, beautifully framed", hi: "2004, खूबसूरती से सहेजा" }, theme: ["#28444a", "#7da09a"], fx: "bokeh",
+    title: { en: "Then came Vatsal", hi: "फिर आए वत्सल" },
+    text: { en: "Harshal became a big brother, Vatsal joined the family, and now all four of you were ready for the next adventure.",
+            hi: "हर्षल बड़े भाई बने, वत्सल घर आए — और अब आपकी टीम में माँ-पापा के साथ दोनों बेटे पूरे हो गए।" } },
+  { year: "2005", emoji: "🪷", photo: "anniversary-photos/TBP/web/2005.jpg", caption: { en: "a wedding day memory", hi: "एक शादी की याद" }, theme: ["#542a28", "#b59a7b"], fx: "dust",
+    title: { en: "A celebration joins the story", hi: "कहानी में एक उत्सव" },
+    text: { en: "The family knew how to dress for a moment, but more importantly, how to show up for one.",
+            hi: "परिवार को पल के अनुसार सजना आता था, और उससे ज़्यादा उसे पल में पूरी तरह साथ होना आता था।" } },
+  { year: "2006", emoji: "🌻", photo: "anniversary-photos/TBP/web/2006.jpg", caption: { en: "2006, all together", hi: "2006, पूरे साथ" }, theme: ["#31514b", "#ad9e68"], fx: "bokeh",
+    title: { en: "A bright pause", hi: "एक चमकता हुआ विराम" },
+    text: { en: "One frame held the whole feeling: close, warm and unmistakably together.",
+            hi: "एक फ़ोटो में पूरा एहसास कैद था: पास, गर्म और साफ़तौर पर साथ।" } },
+  { year: "2007", emoji: "🚲", photo: "anniversary-photos/TBP/web/2007.jpg", caption: { en: "2007, in good company", hi: "2007, अच्छे साथ में" }, theme: ["#31434f", "#778b98"], fx: "dust",
+    title: { en: "Always in good company", hi: "हमेशा अच्छे साथ में" },
+    text: { en: "The best trips often had no grand destination. They just had the right people.",
+            hi: "अच्छी यात्राओं का कोई बड़ा मंज़िल होना ज़रूरी नहीं होता। बस सही लोग साथ हों।" } },
+  { year: "2008", emoji: "🛕", photo: "anniversary-photos/TBP/web/2008.jpg", caption: { en: "a journey through 2008", hi: "2008 की यात्रा" }, theme: ["#4b3a2c", "#a97850"], fx: "dust",
+    title: { en: "Places, then people", hi: "पहले जगहें, फिर लोग" },
+    text: { en: "The landmarks remain in the background. The real treasure is the people in front of them.",
+            hi: "पहचानने योग्य जगहें पीछे रह गईं। असली ख़ज़ाना तो उनके सामने मौजूद लोग हैं।" } },
+  { year: "2009", emoji: "🌳", photo: "anniversary-photos/TBP/web/2009.jpg", caption: { en: "2009 outside", hi: "2009 में बाहर" }, theme: ["#2d4b43", "#79946c"], fx: "bokeh",
+    title: { en: "Room to roam", hi: "घूमने की खुली जगह" },
+    text: { en: "Every year brought a new route, a new story and another reason to take the long way.",
+            hi: "हर साल एक नया रास्ता, एक नई कहानी और लंबा रास्ता लेने की वजह लेकर आया।" } },
+  { year: "2010", emoji: "🎡", photo: "anniversary-photos/TBP/web/2010.jpg", caption: { en: "a day in 2010", hi: "2010 का एक दिन" }, theme: ["#263b55", "#788b8d"], fx: "bokeh",
+    title: { en: "The boys become the brave ones", hi: "बेटे साहसी होते गए" },
+    text: { en: "The family grew up frame by frame, still making room for silliness and wonder.",
+            hi: "परिवार फ़ोटो-दर-फ़ोटो बड़ा होता गया, और नटखटपन व हैरत के लिए जगह बनाता गया।" } },
+  { year: "2011", emoji: "🏛️", photo: "anniversary-photos/TBP/web/2011_inPixio.jpg", caption: { en: "a 2011 adventure", hi: "2011 की एक यात्रा" }, theme: ["#3d4938", "#9d8062"], fx: "dust",
+    title: { en: "A wider world", hi: "एक बड़ी दुनिया" },
+    text: { en: "Ancient stone, modern family. Some things last; some things are still becoming.",
+            hi: "प्राचीन पत्थर, आधुनिक परिवार। कुछ चीज़ें टिकती हैं; कुछ अभी बन रही होती हैं।" } },
+  { year: "2012", emoji: "❤️", photo: "anniversary-photos/TBP/web/2012.jpg", caption: { en: "close in 2012", hi: "2012 में पास-पास" }, theme: ["#4a2a35", "#9a6d73"], fx: "bokeh",
+    title: { en: "The quiet kind of strong", hi: "शांत तरह की मज़बूती" },
+    text: { en: "No speech needed. One glance at this frame says enough.",
+            hi: "किसी भाषण की ज़रूरत नहीं। इस फ़ोटो की एक झलक ही बहुत है।" } },
+  { year: "2013", emoji: "😊", photo: "anniversary-photos/TBP/web/2013.jpg", caption: { en: "smiles from 2013", hi: "2013 की मुस्कान" }, theme: ["#303a4a", "#9d7f91"], fx: "dust",
+    title: { en: "Laugh first, worry later", hi: "पहले हँसो, चिंता बाद में" },
+    text: { en: "The family talent: finding joy in the pause before the next plan.",
+            hi: "परिवार की ख़ासियत: अगली योजना से पहले के विराम में ही खुशी ढूँढ लेना।" } },
+  { year: "2014", emoji: "🌊", photo: "anniversary-photos/TBP/web/2014.jpg", caption: { en: "at the coast", hi: "समंदर के पास" }, theme: ["#203d56", "#6e9da3"], fx: "bokeh",
+    title: { en: "Before the big move", hi: "बड़ी यात्रा से पहले" },
+    text: { en: "The 2014 frame keeps a familiar world close, just before a much colder and farther one opens.",
+            hi: "2014 की फ़ोटो एक परिचित दुनिया को पास रखती है, ठीक उससे पहले जब ठंडी और दूर की दुनिया खुलने वाली थी।" } },
+
+  { year: "2015", place: { en: "Finland", hi: "फ़िनलैंड" }, emoji: "🌌", photo: "anniversary-photos/TBP/web/2015.jpg", caption: { en: "first Finnish winter", hi: "फ़िनलैंड की पहली सर्दी" }, theme: ["#06121f", "#14473c"], fx: "stars", aurora: true,
+    title: { en: "A brand-new planet", hi: "एक बिल्कुल नया ग्रह" },
+    text: { en: "New country, new winters. On one of our first nights in Finland there was no bus home, so we stayed in the forest by a fire. Mom had packed potatoes and eggplant and baked them in the coals. The sky turned green at 12:45 am. Vatsal was eleven and said, \"yes, yes, I see it,\" then went straight back to sleep.",
+            hi: "नया देश, नई सर्दियाँ। फ़िनलैंड की शुरुआती रातों में घर जाने के लिए बस नहीं थी, तो हम जंगल में आग के पास रात बिताने के लिए रुक गए। माँ आलू और बैंगन ले आई थीं और अंगारों में भून दिए। रात 12:45 बजे आसमान हरा हो उठा। उस समय वत्सल ग्यारह साल का था; उसने बस इतना कहा, “हाँ, दिख रहा है,” और फिर सो गया।" },
+    game: { type: "aurora", title: { en: "Catch the lights", hi: "रोशनी पकड़ो" }, blurb: { en: "Tap the northern lights before they fade. (I missed half of them last time.)", hi: "नॉर्दर्न लाइट्स को ग़ायब होने से पहले टैप करो। (पिछली बार मैंने आधी मिस कर दी थीं।)" } } },
+
+  { year: "2016", place: { en: "Finland", hi: "फ़िनलैंड" }, emoji: "❄️", photo: "anniversary-photos/TBP/web/2016.jpg", caption: { en: "winter gets familiar", hi: "सर्दी हो गई परिचित" }, theme: ["#0c2032", "#6b8495"], fx: "snow",
+    title: { en: "Learning northern life", hi: "उत्तरी जीवन सीखते हुए" },
+    text: { en: "New roads, colder mornings and a family getting braver together.",
+            hi: "नए रास्ते, ठंडी सुबहें और साथ-साथ साहसी होता परिवार।" } },
+  { year: "2017", place: { en: "Finland", hi: "फ़िनलैंड" }, emoji: "🌲", photo: "anniversary-photos/TBP/web/2017.jpg", caption: { en: "2017 together", hi: "2017 साथ-साथ" }, theme: ["#1d3028", "#72856a"], fx: "snow",
+    title: { en: "Another Finnish chapter", hi: "फ़िनलैंड का एक और अध्याय" },
+    text: { en: "The impossible place was becoming familiar. The unfamiliar was becoming home.",
+            hi: "असंभव-सा देश परिचित होता जा रहा था। अनजान जगह अब घर बन रही थी।" } },
+  { year: "2018", emoji: "🎂", photo: "anniversary-photos/TBP/web/2018.jpg", caption: { en: "2018, birthday light", hi: "2018, जन्मदिन की रोशनी" }, theme: ["#35213a", "#8d6077"], fx: "bokeh",
+    title: { en: "The celebrations collect", hi: "उत्सव जमा होते गए" },
+    text: { en: "No year is complete without a cake, a close-up and someone laughing just outside the frame.",
+            hi: "बिना केक, एक क्लोज़-अप और फ़ोटो से बाहर हँसते किसी चेहरे के, कोई साल पूरा नहीं होता।" } },
+  { year: "2019", emoji: "📷", photo: "anniversary-photos/TBP/web/2019.jpg", caption: { en: "one more year before fifty", hi: "पचास से पहले एक और साल" }, theme: ["#1e3b49", "#748f82"], fx: "dust",
+    title: { en: "A new point of view", hi: "देखने का नया नज़रिया" },
+    text: { en: "Dad's words marked this year too: decades together, a whole life shared and still walking side by side.",
+            hi: "पापा के शब्दों ने इस साल को भी याद किया: साथ में दशकों की दूरी, साझा जीवन और अब भी साथ-साथ चलते हुए।" } },
+
+  { year: { en: "7 Dec 2019", hi: "7 दिसंबर 2019" }, emoji: "✍️", theme: ["#2a1426", "#7a3a52"], fx: "dust",
+    title: { en: "23 years, in Dad's words", hi: "23 साल, पापा के शब्दों में" },
+    poem: [
+      ["हाथों में हाथों लिए, ना तुम आगे, ना मैं पीछे", "Hand in hand: you not ahead, me not behind"],
+      ["बस एक साथ कदम मिलाने का सुकून", "just the peace of walking in step together"],
+      ["२३ साल शादी के और ३० साल के रिश्तों का सफ़र", "a journey of 23 years married and 30 years together"],
+      ["कभी ठहरना चाहता हूँ थककर, तो चूमकर मेरी पेशानी को तुमने भरा है संचार", "when I'm tired and want to stop, you kiss my forehead and fill me with strength again"],
+      ["ये मेरा सफ़र या तुम्हारा ना होकर, हमेशा से रहा हमारा सफ़र", "never my journey or yours: it was always ours"]
+    ], poemSig: "‘कुमार अभिषेक’" },
+
+  { year: "2020", place: { en: "Salmi, Finland", hi: "सालमी, फ़िनलैंड" }, emoji: "🚗", photo: "anniversary-photos/TBP/web/2020.jpg", caption: { en: "all four of us", hi: "हम चारों" }, theme: ["#1a3020", "#5a8a5a"], fx: "dust",
+    title: { en: "A lake called Saaren-Muusta", hi: "सारेन-मूस्ता झील" },
+    text: { en: "A short 45 km drive to the Salmi area, and all four of us squeezed into one selfie. Dad wrote it up on his blog in a single line. That's the whole review: go.",
+            hi: "सालमी इलाक़े तक 45 किलोमीटर की छोटी-सी ड्राइव, और हम चारों एक ही सेल्फ़ी में समा गए। पापा ने ब्लॉग पर इसे बस एक लाइन में लिखा। पूरा रिव्यू इतना ही: जाओ।" } },
+
+  { year: "2021", emoji: "🎉", photo: "anniversary-photos/TBP/web/2021.jpg", caption: { en: "50 years of being awesome", hi: "50 साल, लाजवाब" }, pos: "50% 30%", theme: ["#23324f", "#6f8fae"], fx: "snow",
+    title: { en: "Fifty and fifty", hi: "पचास और पचास" },
+    text: { en: "You both turned 50 and hit 25 years of marriage, so you made a list: 50 things in one year. Fifty years each, a century together.",
+            hi: "आप दोनों 50 के हुए और शादी के 25 साल पूरे हुए, तो आपने एक लिस्ट बनाई: एक साल में 50 चीज़ें। दोनों के पचास-पचास साल, साथ में पूरी एक सदी।" } },
+
+  { year: { en: "March 2021", hi: "मार्च 2021" }, emoji: "🧊", theme: ["#082a40", "#3e9cc4"], fx: "snow",
+    title: { en: "A night on ice", hi: "बर्फ़ पर एक रात" },
+    text: { en: "Dad's 50th birthday surprise: a night in an ice hotel at -20°C, 1000 km away. The car acted up on the way, the fleece would not zip, and Dad woke at 2:30 with his face on a block of ice. You still got the certificate.",
+            hi: "पापा के 50वें जन्मदिन का सरप्राइज़: 1000 किलोमीटर दूर, -20°C पर बर्फ़ के होटल में एक रात। रास्ते में गाड़ी ने नखरे दिखाए, फ़्लीस की ज़िप बंद नहीं हुई, और रात 2:30 बजे पापा की नींद खुली तो चेहरा बर्फ़ की सिल्ली पर था। फिर भी सर्टिफ़िकेट तो मिल ही गया।" },
+    game: { type: "layers", title: { en: "Layer up", hi: "परतें पहनो" }, blurb: { en: "It's -20°C. Tap to add layers until you can survive the night.", hi: "-20°C है। रात बिताने लायक़ कपड़े पहनने तक टैप करते रहो।" } } },
+
+  { year: { en: "March 2021", hi: "मार्च 2021" }, emoji: "🎣", photo: IMG("598e16_8f1adf372ad84acdb379d5f39d88fac8~mv2.jpeg"), caption: { en: "breakfast before the ice", hi: "बर्फ़ से पहले नाश्ता" }, theme: ["#173c4a", "#6fae96"], fx: "snow",
+    title: { en: "Fishing on a frozen lake", hi: "जमी झील पर मछली" },
+    text: { en: "A big breakfast first. Then Mom borrowed boots from the guide, you walked out on the ice, drilled the holes by hand, and caught two fish. Then you let both of them go.",
+            hi: "पहले भरपूर नाश्ता। फिर माँ ने गाइड से जूते उधार लिए, आप बर्फ़ पर चलकर गए, हाथ से छेद किए और दो मछलियाँ पकड़ीं। फिर दोनों को वापस छोड़ दिया।" },
+    game: { type: "fish", title: { en: "Ice fishing", hi: "बर्फ़ में मछली" }, blurb: { en: "Wait for the float to dip, then reel in. Too early and the fish gets scared.", hi: "फ़्लोट के डूबने का इंतज़ार करो, फिर खींचो। जल्दी की तो मछली डर जाएगी।" } } },
+
+  { year: { en: "Dec 2021", hi: "दिसंबर 2021" }, place: { en: "Lapland", hi: "लैपलैंड" }, emoji: "🌠", photo: IMG("598e16_ce9d3af6707d4531a98236b879ce832e~mv2.jpg"), caption: { en: "Ranua → Utsjoki", hi: "रानुआ → उत्सयोकी" }, theme: ["#06121f", "#1d5546"], fx: "stars", aurora: true,
+    title: { en: "Three nights of light", hi: "रोशनी की तीन रातें" },
+    text: { en: "Mom said, put the aurora on the list. Dad wasn't sure it would show up. Then the sky danced three nights in a row, from Ranua to Utsjoki, including one night on a frozen lake at -22°C, with the whole family and the husky.",
+            hi: "माँ ने कहा, लिस्ट में ऑरोरा डालो। पापा को यक़ीन नहीं था कि दिखेगा। फिर रानुआ से उत्सयोकी तक लगातार तीन रात आसमान नाचता रहा, एक रात तो -22°C पर जमी हुई झील पर, पूरे परिवार और हस्की के साथ।" } },
+
+  { year: { en: "Summer 2022", hi: "गर्मी 2022" }, place: { en: "Rhodes, Greece", hi: "रोड्स, ग्रीस" }, emoji: "🪂", photo: "anniversary-photos/TBP/web/2022.jpg", caption: { en: "500 ft up", hi: "500 फ़ुट ऊपर" }, theme: ["#4a2238", "#d0715a"], fx: "dust",
+    title: { en: "Flying over Greece", hi: "ग्रीस के ऊपर उड़ान" },
+    text: { en: "Vatsal and Dad went up on the parachute, 500 feet above the Mediterranean, with the hook creaking the whole way. Mom stayed on the boat. She had earned the rest.",
+            hi: "वत्सल और पापा पैराशूट पर भूमध्य सागर से 500 फ़ुट ऊपर गए, और पूरे सफ़र हुक चरमराता रहा। माँ नाव पर आराम करती रहीं — उनका आराम तो बनता ही था।" },
+    game: { type: "sail", title: { en: "Keep us flying", hi: "हमें उड़ाते रहो" }, blurb: { en: "Tap fast to climb to 500 ft before we sink.", hi: "डूबने से पहले 500 फ़ुट तक पहुँचने के लिए तेज़ी से टैप करो।" } } },
+
+  { year: "2023", place: { en: "The mountains", hi: "पहाड़" }, emoji: "🏔️", photo: "anniversary-photos/TBP/web/2023.jpg", caption: { en: "2023, above it all", hi: "2023, सबके ऊपर" }, theme: ["#1d3046", "#9d7d64"], fx: "snow",
+    title: { en: "The view keeps opening", hi: "नज़ारा खुलता रहा" },
+    text: { en: "Thirty years of marriage changes the view. You stop looking at a destination and start seeing the person beside you.",
+            hi: "शादी के तीस साल नज़ारा बदल देते हैं। मंज़िल कम और साथ खड़ा व्यक्ति ज़्यादा दिखाई देने लगता है।" } },
+  { year: "2024", emoji: "🏍️", photo: "anniversary-photos/TBP/web/2024.jpg", caption: { en: "2024 in helmets", hi: "2024, हेलमेट में" }, theme: ["#1c2a3a", "#7d6d63"], fx: "dust",
+    title: { en: "Still willing to try", hi: "अब भी कोशिश के लिए तैयार" },
+    text: { en: "The years added confidence, but not caution for its own sake. There was still wind to find and another road to take.",
+            hi: "सालों ने भरोसा बढ़ाया, पर बेवजह सावधानी नहीं। अभी भी हवा ढूँढनी थी और एक और रास्ता लेना था।" } },
+  { year: "2025", emoji: "💐", photo: "anniversary-photos/TBP/web/2025.jpg", caption: { en: "2025, together", hi: "2025, साथ-साथ" }, theme: ["#4a2834", "#a87974"], fx: "bokeh",
+    title: { en: "One year closer", hi: "एक साल और पास" },
+    text: { en: "The suit, the saree, the smile - and the same hands through every new season.",
+            hi: "सूट, साड़ी, मुस्कान - और हर नए मौसम में वही हाथ साथ।" } },
+  { year: "2025", emoji: "🤍", photo: "anniversary-photos/TBP/web/2025-2.jpg", caption: { en: "another 2025 moment", hi: "2025 की दूसरी याद" }, theme: ["#35404b", "#8e6d70"], fx: "dust",
+    title: { en: "No chapter stands alone", hi: "कोई अध्याय अकेला नहीं" },
+    text: { en: "Every year becomes part of the one before it and the one still coming.",
+            hi: "हर साल अपने पिछले और आने वाले साल का हिस्सा बन जाता है।" } },
+
+  { year: "2026", emoji: "✨", photo: "anniversary-photos/TBP/web/2026.jpg", caption: { en: "the latest frame", hi: "हाल की फ़ोटो" }, theme: ["#243b54", "#a18a78"], fx: "bokeh",
+    title: { en: "Thirty, and still becoming", hi: "तीस साल, और अभी भी बनते हुए" },
+    text: { en: "The newest frame is not the end. It is a promise that the next ordinary day will still be worth remembering.",
+            hi: "नई फ़ोटो अंत नहीं है। यह वादा है कि अगला साधारण दिन भी याद रखने लायक़ होगा।" } },
+
+  { year: "2026", place: { en: "Santorini", hi: "सेंटोरिनी" }, emoji: "💙", photo: "anniversary-photos/santorini.jpg", wide: true, pos: "44% 60%", caption: { en: "Santorini · thirty", hi: "सेंटोरिनी · तीस" }, theme: ["#1a3a6a", "#7aa0d0"], fx: "dust",
+    title: { en: "Thirty, in blue", hi: "तीस साल, नीले रंग में" },
+    text: { en: "Thirty years, on a cliff above the Aegean. The wind took Mom's blue dress, Dad held on, and the sea did the rest. Thirty years in, and you still look at the camera like it's the beginning.",
+            hi: "तीस साल, एजियन सागर के ऊपर एक चट्टान पर। हवा ने माँ की नीली ड्रेस उड़ा दी, पापा ने थामे रखा, और बाक़ी काम समंदर ने कर दिया। तीस साल बाद भी आप कैमरे की तरफ़ ऐसे देखते हैं जैसे ये अभी शुरुआत हो।" },
+    game: { type: "walk", title: { en: "Hand in hand", hi: "हाथों में हाथ" }, blurb: { en: "Walk them through 30 years together. Tap to jump, tap again in the air to jump higher. Collect the hearts.", hi: "इन्हें साथ-साथ 30 साल का सफ़र तय कराओ। कूदने के लिए टैप करो, हवा में दोबारा टैप करो तो और ऊँचा। दिल इकट्ठा करो।" } } }
+];
+
+// Interface text
+const UI = {
+  sub: { en: "A 30-year love story", hi: "तीस साल की एक प्रेम कहानी" },
+  begin: { en: "Begin", hi: "शुरू करें" },
+  withlove: { en: "with love, {0}", hi: "प्यार सहित, {0}" },
+  swipe: { en: "swipe up", hi: "ऊपर स्वाइप करें" },
+  start: { en: "Start", hi: "शुरू" },
+  ready: { en: "Ready?", hi: "तैयार?" },
+  chapter: { en: "Chapter", hi: "अध्याय" },
+  minigame: { en: "Mini-game", hi: "मिनी-गेम" },
+  flip: { en: "tap the photo", hi: "फ़ोटो पर टैप करें" },
+  complete: { en: "✓ Level complete · swipe up", hi: "✓ लेवल पूरा · ऊपर स्वाइप करें" },
+  caught: { en: "Lights caught: {0} / {1}", hi: "पकड़ी गई रोशनियाँ: {0} / {1}" },
+  layers: { en: "Layers: {0} / 12", hi: "परतें: {0} / 12" },
+  layIntro: { en: "-20°C. Brrr. Tap to add a layer.", hi: "-20°C. ठंड! परत जोड़ने के लिए टैप करो।" },
+  layBtn: { en: "Add a layer 🧥", hi: "एक परत और 🧥" },
+  lay3: { en: "Thermals ✓", hi: "थर्मल ✓" }, lay6: { en: "Fleece ✓", hi: "फ़्लीस ✓" },
+  lay9: { en: "The fleece won't zip. Wrap it round.", hi: "फ़्लीस की ज़िप नहीं लग रही। लपेट लो।" },
+  lay12: { en: "Into the sleeping bag. Goodnight ❄️", hi: "स्लीपिंग बैग में। शुभ रात्रि ❄️" },
+  fishIntro: { en: "Wait for the float to dip, then reel in", hi: "फ़्लोट डूबने का इंतज़ार करो, फिर खींचो" },
+  waiting: { en: "Waiting… 🤫", hi: "इंतज़ार… 🤫" }, reel: { en: "REEL IN!", hi: "खींचो!" },
+  gotaway: { en: "It got away. Try again.", hi: "मछली भाग गई। फिर कोशिश करो।" },
+  fishCaught: { en: "Caught {0} / 2, and released 🐟💙", hi: "पकड़ी {0} / 2, और छोड़ दी 🐟💙" },
+  twoFish: { en: "Two fish, released", hi: "दो मछलियाँ, आज़ाद" },
+  early: { en: "Too early. Wait for the float to dip.", hi: "बहुत जल्दी। फ़्लोट डूबने दो।" },
+  climb: { en: "Climb to 500 ft", hi: "500 फ़ुट तक चढ़ो" }, tapClimb: { en: "Tap to climb", hi: "चढ़ने के लिए टैप" },
+  made: { en: "500 ft. We made it.", hi: "500 फ़ुट। हम पहुँच गए।" }, sink: { en: "Tap quickly, don't let us sink", hi: "जल्दी टैप करो, डूबने मत दो" },
+  ft: { en: "ft", hi: "फ़ुट" },
+  thirty: { en: "Thirty years", hi: "तीस साल" },
+  lightTitle: { en: "Light up every year", hi: "हर साल को रोशन करो" },
+  lightHint: { en: "Tap or drag across all 30 lanterns", hi: "सभी 30 दीयों पर टैप करो या उँगली फिराओ" },
+  today: { en: "Today · 7 December", hi: "आज · 7 दिसंबर" },
+  days: { en: "<b>{0}</b> days married", hi: "शादी के <b>{0}</b> दिन" },
+  send: { en: "Send our love ❤", hi: "हमारा प्यार भेजो ❤" },
+  sent: { en: "With all our love ❤", hi: "ढेर सारे प्यार के साथ ❤" },
+  y30: { en: "30 years", hi: "30 साल" },
+  walkHud: { en: "Tap to jump · ❤ {0} collected", hi: "कूदने के लिए टैप · ❤ {0} इकट्ठा" },
+  walkOver: { en: "Ouch! Tap to try again", hi: "ओह! फिर से कोशिश के लिए टैप करो" },
+  walkWin: { en: "Thirty years, together ❤", hi: "तीस साल, साथ-साथ ❤" }
+};
+/* ===================================================== */
+
+const $ = s => document.querySelector(s);
+const reel = $("#reel"), hud = $("#hud"), yearHud = $("#yearHud"), prog = $("#prog"), starsEl = $("#stars"), rail = $("#rail");
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scenes = [];
+let stars = 0;
+const TOTAL = 6;
+const rand = (a, b) => a + Math.random() * (b - a);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+/* ---------- language ---------- */
+let LANG = (() => { try { return localStorage.getItem("lang") || "en"; } catch (e) { return "en"; } })();
+const L = v => v == null ? "" : typeof v === "object" ? (v[LANG] ?? v.en) : String(v);
+const t = (k, ...a) => L(UI[k]).replace(/\{(\d)\}/g, (_, i) => a[i]);
+const words = (str, base) => esc(str).split(" ").map((w, i) => `<span class="w" style="--i:${i}${base ? ";--base:" + base : ""}">${w}</span>`).join(" ");
+const I18N = [];   // { el, fn, mode }
+function bind(el, fn, mode) { if (!el) return; I18N.push({ el, fn, mode }); paint(I18N[I18N.length - 1]); }
+function paint(b) {
+  const v = b.fn();
+  if (b.mode === "words") b.el.innerHTML = words(v, b.el.dataset.base);
+  else if (b.mode === "html") b.el.innerHTML = v;
+  else b.el.textContent = v;
+}
+function setLang(l) {
+  LANG = l; try { localStorage.setItem("lang", l); } catch (e) {}
+  document.documentElement.lang = l === "hi" ? "hi" : "en";
+  document.body.classList.toggle("hi", l === "hi");
+  $("#langHud").textContent = l === "hi" ? "EN" : "हिं";
+  document.querySelectorAll(".langpick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  I18N.forEach(paint);
+  const cur = scenes.find(s => s._current); if (cur) yearHud.textContent = cur._year();
+  document.title = "30 · " + L(CFG.title);
+  buildRailLabels();
+}
+$("#langHud").addEventListener("click", () => setLang(LANG === "hi" ? "en" : "hi"));
+
+/* ---------- audio: soft piano + pad through a little reverb ---------- */
+let AC = null, master = null, muted = false, step = 0, musicTimer = null;
+function makeReverb(sec) {
+  const len = AC.sampleRate * sec, buf = AC.createBuffer(2, len, AC.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+  const cv = AC.createConvolver(); cv.buffer = buf; return cv;
+}
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+function note(m, dur, vol) {
+  if (!AC) return;
+  const t0 = AC.currentTime, g = AC.createGain();
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  [[1, "sine", 1], [2, "sine", .28], [3, "triangle", .08]].forEach(([mul, type, amp]) => {
+    const o = AC.createOscillator(), og = AC.createGain(); o.type = type; o.frequency.value = hz(m) * mul; og.gain.value = amp;
+    o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + .05);
+  });
+  g.connect(master);
+}
+function pad(chord, dur) {
+  if (!AC) return;
+  const t0 = AC.currentTime, g = AC.createGain();
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.05, t0 + 1.2); g.gain.linearRampToValueAtTime(0, t0 + dur);
+  chord.forEach(m => [-6, 6].forEach(det => { const o = AC.createOscillator(); o.type = "sine"; o.frequency.value = hz(m); o.detune.value = det; o.connect(g); o.start(t0); o.stop(t0 + dur + .1); }));
+  g.connect(master);
+}
+function blip(m) { note(m, .9, .2); }
+function fanfare() { [72, 76, 79, 84].forEach((m, i) => setTimeout(() => note(m, 1.6, .18), i * 120)); }
+function startAudio() {
+  if (AC) { if (AC.state === "suspended") AC.resume(); return; }
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = .55;
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200;
+    const rev = makeReverb(2.8), wet = AC.createGain(); wet.gain.value = .38;
+    master.connect(lp); lp.connect(AC.destination); lp.connect(rev); rev.connect(wet); wet.connect(AC.destination);
+    AC.resume();
+    const progn = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]; // Am F C G
+    const pat = [0, 1, 2, 1, 2, 1, 2, 1];
+    musicTimer = setInterval(() => {
+      const chord = progn[Math.floor(step / 8) % 4];
+      if (step % 8 === 0) { note(chord[0] - 12, 4, .16); pad(chord, 4.2); }
+      note(chord[pat[step % 8]] + 12, 1.8, step % 8 === 0 ? .09 : .06);
+      step++;
+    }, 520);
+  } catch (e) { AC = null; }
+}
+$("#mute").addEventListener("click", () => {
+  muted = !muted;
+  if (master) master.gain.setTargetAtTime(muted ? 0 : .55, AC.currentTime, .2);
+  $("#mute").style.opacity = muted ? .45 : 1;
+  $("#mute").style.textDecoration = muted ? "line-through" : "none";
+});
+document.addEventListener("visibilitychange", () => {
+  if (!AC) return;
+  if (document.hidden) AC.suspend(); else AC.resume();
+});
+
+/* ---------- canvases ---------- */
+const amb = $("#amb"), actx = amb.getContext("2d");
+const fx = $("#fx"), ctx = fx.getContext("2d");
+let W = innerWidth, H = innerHeight, DPR = 1;
+function sizeAll() {
+  W = innerWidth; H = innerHeight; DPR = Math.min(2, devicePixelRatio || 1);
+  [amb, fx].forEach(c => { c.width = W * DPR; c.height = H * DPR; });
+  actx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (ambType) seedAmbient(ambType);
+}
+
+let ambType = null, ambNext = null, ambAlpha = 0, ambParts = [], shooting = null, ambT = 0;
+function seedAmbient(type) {
+  ambParts = [];
+  const n = { stars: 170, snow: 110, bokeh: 22, dust: 70 }[type] || 0;
+  for (let i = 0; i < n; i++) {
+    const z = Math.random();
+    if (type === "stars") ambParts.push({ x: rand(0, W), y: rand(0, H * .75), r: .3 + z * z * 1.5, ph: rand(0, 6.28), sp: rand(.5, 2.2), z });
+    if (type === "snow")  ambParts.push({ x: rand(0, W), y: rand(-H, H), r: .6 + z * 2.8, vy: .35 + z * 1.4, ph: rand(0, 6.28), sw: rand(.3, 1.1), z });
+    if (type === "bokeh") ambParts.push({ x: rand(0, W), y: rand(0, H), r: 14 + z * 46, vy: -(.08 + z * .25), vx: rand(-.12, .12), hue: rand(25, 345), a: .04 + (1 - z) * .1, ph: rand(0, 6.28) });
+    if (type === "dust")  ambParts.push({ x: rand(0, W), y: rand(0, H), r: .6 + z * 1.8, vx: rand(-.15, .15), vy: -(.05 + z * .3), ph: rand(0, 6.28), z });
+  }
+}
+function setAmbient(type) { if ((type || "none") !== (ambNext ?? ambType ?? "none")) ambNext = type || "none"; }
+function drawAmbient(dt) {
+  ambT += dt;
+  if (ambNext) { ambAlpha -= dt * 1.4; if (ambAlpha <= 0) { ambAlpha = 0; ambType = ambNext === "none" ? null : ambNext; ambNext = null; seedAmbient(ambType); } }
+  else if (ambAlpha < 1) ambAlpha = Math.min(1, ambAlpha + dt * .7);
+  actx.clearRect(0, 0, W, H);
+  if (!ambType) return;
+  actx.globalAlpha = ambAlpha;
+  const tt = ambT;
+  if (ambType === "stars") {
+    actx.fillStyle = "#fff";
+    for (const s of ambParts) {
+      actx.globalAlpha = ambAlpha * (.25 + .75 * (.5 + .5 * Math.sin(tt * s.sp + s.ph))) * (.4 + s.z * .6);
+      actx.beginPath(); actx.arc(s.x, s.y, s.r, 0, 6.283); actx.fill();
+    }
+    if (!shooting && Math.random() < dt * .25) shooting = { x: rand(W * .2, W), y: rand(0, H * .35), vx: -rand(7, 11), vy: rand(2.5, 4), life: 1 };
+    if (shooting) {
+      const s = shooting, len = 18;
+      const g = actx.createLinearGradient(s.x, s.y, s.x - s.vx * len, s.y - s.vy * len);
+      g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      actx.globalAlpha = ambAlpha * s.life; actx.strokeStyle = g; actx.lineWidth = 1.4; actx.lineCap = "round";
+      actx.beginPath(); actx.moveTo(s.x, s.y); actx.lineTo(s.x - s.vx * len, s.y - s.vy * len); actx.stroke();
+      s.x += s.vx * dt * 60; s.y += s.vy * dt * 60; s.life -= dt * .9;
+      if (s.life <= 0 || s.x < -50) shooting = null;
+    }
+  } else if (ambType === "snow") {
+    for (const s of ambParts) {
+      s.y += s.vy * dt * 60; s.x += Math.sin(tt * s.sw + s.ph) * (.3 + s.z * .5) * dt * 60;
+      if (s.y > H + 5) { s.y = -5; s.x = rand(0, W); }
+      if (s.x > W + 5) s.x = -5; else if (s.x < -5) s.x = W + 5;
+      actx.globalAlpha = ambAlpha * (.35 + s.z * .6);
+      if (s.z > .82) {
+        const g = actx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.2);
+        g.addColorStop(0, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(255,255,255,0)");
+        actx.fillStyle = g; actx.beginPath(); actx.arc(s.x, s.y, s.r * 2.2, 0, 6.283); actx.fill();
+      } else { actx.fillStyle = "#fff"; actx.beginPath(); actx.arc(s.x, s.y, s.r, 0, 6.283); actx.fill(); }
+    }
+  } else if (ambType === "bokeh") {
+    actx.globalCompositeOperation = "lighter";
+    for (const b of ambParts) {
+      b.x += b.vx * dt * 60; b.y += b.vy * dt * 60;
+      if (b.y < -b.r) { b.y = H + b.r; b.x = rand(0, W); }
+      const a = b.a * (.7 + .3 * Math.sin(tt * .6 + b.ph));
+      const g = actx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      g.addColorStop(0, `hsla(${b.hue},80%,75%,${a})`); g.addColorStop(.75, `hsla(${b.hue},80%,70%,${a * .8})`); g.addColorStop(1, `hsla(${b.hue},80%,70%,0)`);
+      actx.globalAlpha = ambAlpha; actx.fillStyle = g; actx.beginPath(); actx.arc(b.x, b.y, b.r, 0, 6.283); actx.fill();
+    }
+    actx.globalCompositeOperation = "source-over";
+  } else if (ambType === "dust") {
+    actx.globalCompositeOperation = "lighter";
+    for (const d of ambParts) {
+      d.x += (d.vx + Math.sin(tt * .5 + d.ph) * .15) * dt * 60; d.y += d.vy * dt * 60;
+      if (d.y < -5) { d.y = H + 5; d.x = rand(0, W); }
+      const a = (.3 + .7 * (.5 + .5 * Math.sin(tt * 1.3 + d.ph))) * (.3 + d.z * .7);
+      const g = actx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r * 4);
+      g.addColorStop(0, `rgba(255,225,170,${a})`); g.addColorStop(1, "rgba(255,200,140,0)");
+      actx.globalAlpha = ambAlpha; actx.fillStyle = g; actx.beginPath(); actx.arc(d.x, d.y, d.r * 4, 0, 6.283); actx.fill();
+    }
+    actx.globalCompositeOperation = "source-over";
+  }
+  actx.globalAlpha = 1;
+}
+
+let parts = [], fxOn = false;
+const CONF = ["#e9c48a", "#ff8fa8", "#fff4e0", "#9fd8ff", "#c7f0b4", "#ffb070"];
+function confetti(n) {
+  for (let i = 0; i < n; i++) {
+    const a = rand(-Math.PI * .85, -Math.PI * .15), sp = rand(6, 15);
+    parts.push({ k: "c", x: W / 2 + rand(-40, 40), y: H * .62, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, w: rand(5, 9), h: rand(8, 14), rot: rand(0, 6.28), vr: rand(-.25, .25), tilt: rand(0, 6.28), vt: rand(.08, .2), c: CONF[i % CONF.length], life: rand(150, 220) });
+  }
+}
+function hearts(n) {
+  for (let i = 0; i < n; i++) parts.push({ k: "h", x: rand(0, W), y: H + rand(10, 160), vx: rand(-.4, .4), vy: -rand(1.2, 2.8), s: rand(7, 15), ph: rand(0, 6.28), c: Math.random() < .5 ? "#ff7a9c" : "#ffb3c4", life: rand(240, 340) });
+}
+function rocket(x, hue) { parts.push({ k: "r", x: x ?? rand(W * .15, W * .85), y: H, vx: rand(-1, 1), vy: -rand(10, 13.5), hue: hue ?? rand(0, 360), life: 200 }); }
+function explode(x, y, hue) {
+  const n = 80;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 6.283 + rand(-.05, .05), sp = rand(1.5, 6.5);
+    parts.push({ k: "s", x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, hue: hue + rand(-20, 20), life: rand(60, 100), max: 100 });
+  }
+  note(40 + Math.floor(rand(0, 8)), .5, .08);
+}
+function lantern(x, y) { parts.push({ k: "l", x, y, vx: rand(-.2, .2), vy: -rand(.7, 1.1), ph: rand(0, 6.28), s: rand(7, 10), life: 520 }); }
+function heartPath(c, x, y, s) {
+  c.beginPath(); c.moveTo(x, y + s * .3);
+  c.bezierCurveTo(x, y, x - s * .5, y - s * .1, x - s * .5, y + s * .3);
+  c.bezierCurveTo(x - s * .5, y + s * .6, x, y + s * .8, x, y + s);
+  c.bezierCurveTo(x, y + s * .8, x + s * .5, y + s * .6, x + s * .5, y + s * .3);
+  c.bezierCurveTo(x + s * .5, y - s * .1, x, y, x, y + s * .3); c.fill();
+}
+function drawFx(dt) {
+  if (!parts.length) { if (fxOn) { ctx.clearRect(0, 0, W, H); fxOn = false; } return; }
+  fxOn = true;
+  const k = Math.min(3, dt * 60);
+  ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.32)"; ctx.fillRect(0, 0, W, H);
+  const born = [];
+  parts = parts.filter(p => {
+    p.life -= k;
+    if (p.k === "c") {
+      p.vx *= Math.pow(.985, k); p.vy = Math.min(p.vy + .32 * k, 4.2); p.x += p.vx * k + Math.sin(p.tilt) * .6; p.y += p.vy * k; p.rot += p.vr * k; p.tilt += p.vt * k;
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = Math.min(1, p.life / 40);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.cos(p.tilt));
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      return p.life > 0 && p.y < H + 30;
+    }
+    if (p.k === "h") {
+      p.ph += .04 * k; p.x += (p.vx + Math.sin(p.ph) * .6) * k; p.y += p.vy * k;
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = Math.min(1, p.life / 60) * .9; ctx.fillStyle = p.c;
+      heartPath(ctx, p.x, p.y, p.s * (1 + Math.sin(p.ph * 2) * .06));
+      return p.life > 0 && p.y > -40;
+    }
+    if (p.k === "r") {
+      p.vy += .16 * k; p.x += p.vx * k; p.y += p.vy * k;
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 1; ctx.fillStyle = `hsl(${p.hue},100%,80%)`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 6.283); ctx.fill();
+      if (Math.random() < .6) born.push({ k: "s", x: p.x, y: p.y, vx: rand(-.4, .4), vy: rand(.5, 1.5), hue: 35, life: 22, max: 30 });
+      if (p.vy >= -1.2) { explode(p.x, p.y, p.hue); return false; }
+      return true;
+    }
+    if (p.k === "s") {
+      p.vx *= Math.pow(.965, k); p.vy = p.vy * Math.pow(.965, k) + .07 * k; p.x += p.vx * k; p.y += p.vy * k;
+      const f = Math.max(0, p.life / p.max);
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = f * (Math.random() < .15 ? .4 : 1);
+      ctx.fillStyle = `hsl(${p.hue},100%,${60 + f * 30}%)`; ctx.beginPath(); ctx.arc(p.x, p.y, 1.1 + f * 1.4, 0, 6.283); ctx.fill();
+      return p.life > 0;
+    }
+    if (p.k === "l") {
+      p.ph += .03 * k; p.x += (p.vx + Math.sin(p.ph) * .35) * k; p.y += p.vy * k; p.vy *= Math.pow(.999, k);
+      const f = Math.min(1, p.life / 120), flick = .85 + Math.random() * .15;
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = f * flick * .55;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 3.2);
+      g.addColorStop(0, "rgba(255,190,90,.9)"); g.addColorStop(1, "rgba(255,120,40,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 3.2, 0, 6.283); ctx.fill();
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = f;
+      const lg = ctx.createLinearGradient(0, p.y - p.s, 0, p.y + p.s);
+      lg.addColorStop(0, "#ffe6a8"); lg.addColorStop(1, "#ff8a3c");
+      ctx.fillStyle = lg; ctx.beginPath();
+      ctx.moveTo(p.x - p.s * .55, p.y - p.s); ctx.lineTo(p.x + p.s * .55, p.y - p.s); ctx.lineTo(p.x + p.s * .42, p.y + p.s); ctx.lineTo(p.x - p.s * .42, p.y + p.s); ctx.closePath(); ctx.fill();
+      return p.life > 0 && p.y > -30;
+    }
+    return false;
+  });
+  parts.push(...born);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+}
+function fireworks(seconds) {
+  const end = performance.now() + seconds * 1000;
+  (function fire() { rocket(); if (Math.random() < .5) rocket(); if (performance.now() < end) setTimeout(fire, rand(280, 650)); })();
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!REDUCED) drawAmbient(dt);
+  drawFx(dt);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- scene helpers ---------- */
+const HINT = `<button class="hint" type="button"><span class="hint-t"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 15l6-6 6 6"/></svg></button>`;
+function addScene(cls, bgCss, bgClass, html, meta) {
+  const s = document.createElement("section");
+  s.className = "scene " + cls;
+  s._year = () => L(meta.year);
+  s._fx = meta.fx || null;
+  s._chapter = !!meta.chapter;
+  s.innerHTML = `<div class="bg ${bgClass || ""}" style="${bgCss}"></div>` + (meta.aurora ? `<div class="aurora"><i></i><i></i><i></i></div>` : "") +
+    (meta.before || "") + `<div class="content">${html}</div>` + (meta.hint === null ? "" : HINT);
+  reel.appendChild(s);
+  scenes.push(s);
+  const h = s.querySelector(".hint");
+  if (h) { bind(h.querySelector(".hint-t"), () => t("swipe")); if (meta.hint === false) h.classList.add("hidden"); h.addEventListener("click", () => go(scenes.indexOf(s) + 1)); }
+  return s;
+}
+function go(i) { const n = scenes[i]; if (n) n.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); }
+function bgFor(c) {
+  const grad = `radial-gradient(ellipse at 30% 20%, ${c.theme[1]}66, transparent 60%), linear-gradient(170deg, ${c.theme[0]}, ${c.theme[1]})`;
+  const src = c.photo || (c.photos && c.photos[0].src);
+  if (!src) return { css: `background: ${grad};`, cls: "" };
+  return { css: `background: linear-gradient(180deg, rgba(10,6,20,.25), rgba(10,6,20,.55)), url('${src}') center/cover, ${grad};`, cls: "photo" };
+}
+function addStar() {
+  stars++; starsEl.textContent = "★ " + stars + "/" + TOTAL;
+  starsEl.classList.add("bump"); setTimeout(() => starsEl.classList.remove("bump"), 400);
+}
+function win(s) {
+  if (s._won) return;
+  s._won = true;
+  addStar();
+  const st = s.querySelector(".status"); st.textContent = t("complete"); st.classList.add("win");
+  const h = s.querySelector(".hint"); if (h) h.classList.remove("hidden");
+  fanfare(); confetti(140);
+}
+function withStart(arena, fn) {
+  const b = document.createElement("button");
+  b.className = "startbtn"; bind(b, () => t("start"));
+  b.addEventListener("click", () => { startAudio(); b.remove(); fn(); });
+  arena.appendChild(b);
+}
+function tilt(scene) {
+  if (REDUCED) return;
+  const ps = () => scene.querySelectorAll(".polaroid");
+  scene.addEventListener("pointermove", e => {
+    const r = scene.getBoundingClientRect();
+    const ry = ((e.clientX - r.left) / r.width - .5) * 16 + "deg", rx = -((e.clientY - r.top) / r.height - .5) * 12 + "deg";
+    ps().forEach(p => { p.style.setProperty("--ry", ry); p.style.setProperty("--rx", rx); });
+  });
+  scene.addEventListener("pointerleave", () => ps().forEach(p => { p.style.setProperty("--rx", "0deg"); p.style.setProperty("--ry", "0deg"); }));
+}
+function polaroidHTML(src, cls, pos, emoji, alt) {
+  return `<div class="polaroid${cls}"><div class="ph"><img src="${esc(src)}" alt="${esc(alt)}" decoding="async" style="${pos ? "--pos:" + pos : ""}" onerror="const w=this.closest('.pwrap');if(w&&!w.querySelector('.polaroid ~ .polaroid')){w.insertAdjacentHTML('afterend','<div class=emoji>${emoji}</div>');w.remove()}else{this.closest('.polaroid').remove()}"></div><div class="cap"></div></div>`;
+}
+
+/* ---------- mini-games ---------- */
+const GAMES = {
+  aurora(arena, status, done) {
+    let score = 0; const need = 8; let timer;
+    status.textContent = t("caught", 0, need);
+    function spawn() {
+      const o = document.createElement("div");
+      o.className = "orb";
+      o.style.left = rand(14, 86) + "%";
+      o.style.top = rand(14, 68) + "%";
+      o.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        if (o._d) return; o._d = true;
+        o.classList.add("pop"); score++; blip(72 + score);
+        status.textContent = t("caught", score, need);
+        setTimeout(() => o.remove(), 500);
+        if (score >= need) { clearInterval(timer); arena.querySelectorAll(".orb:not(.pop)").forEach(x => x.classList.add("fade")); done(); }
+      });
+      arena.appendChild(o);
+      setTimeout(() => { if (!o._d) o.classList.add("fade"); }, 1500);
+      setTimeout(() => { if (!o._d) o.remove(); }, 1900);
+    }
+    spawn(); timer = setInterval(spawn, 650);
+  },
+
+  layers(arena, status, done) {
+    arena.classList.add("ice", "flex");
+    arena.innerHTML = `<div class="person" id="pp">🥶</div><div class="thermo"><b id="th"></b></div><div class="laytxt" id="lt"></div><button class="bigbtn" id="lay" style="color:#12263a;border-color:#12263a55;background:#ffffffaa"></button>`;
+    const pp = arena.querySelector("#pp"), lt = arena.querySelector("#lt"), btn = arena.querySelector("#lay"), th = arena.querySelector("#th");
+    lt.textContent = t("layIntro"); btn.textContent = t("layBtn");
+    const msgs = { 3: "lay3", 6: "lay6", 9: "lay9", 12: "lay12" };
+    let n = 0;
+    status.textContent = t("layers", 0);
+    btn.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      if (n >= 12) return;
+      n++; blip(60 + n);
+      pp.style.transform = "scale(" + (1 + n * 0.055) + ")";
+      pp.classList.remove("jiggle"); void pp.offsetWidth; pp.classList.add("jiggle");
+      pp.textContent = n < 4 ? "🥶" : n < 8 ? "😬" : n < 12 ? "😅" : "😴";
+      th.style.width = (n / 12 * 100) + "%";
+      if (msgs[n]) lt.textContent = t(msgs[n]);
+      status.textContent = t("layers", n);
+      if (n >= 12) { btn.disabled = true; setTimeout(done, 700); }
+    });
+  },
+
+  fish(arena, status, done) {
+    arena.classList.add("ice", "flex");
+    arena.innerHTML = `<div style="text-align:center;display:flex;flex-direction:column;align-items:center"><div class="bob" id="bob">🎣</div><div class="hole" id="hole"><span class="rip"></span><span class="rip"></span></div></div><button class="bigbtn" id="reelbtn" style="color:#12263a;border-color:#12263a55;background:#ffffffaa"></button>`;
+    const bob = arena.querySelector("#bob"), btn = arena.querySelector("#reelbtn"), hole = arena.querySelector("#hole");
+    let caught = 0, state = "wait", t1, t2;
+    status.textContent = t("fishIntro");
+    function wait() {
+      state = "wait"; bob.className = "bob"; bob.textContent = "🎣"; btn.textContent = t("waiting"); hole.classList.remove("splash");
+      clearTimeout(t1); t1 = setTimeout(bite, 1500 + Math.random() * 2800);
+    }
+    function bite() {
+      state = "bite"; bob.className = "bob dip"; bob.textContent = "🎣❗"; btn.textContent = t("reel"); hole.classList.add("splash");
+      if (navigator.vibrate) navigator.vibrate(60);
+      clearTimeout(t2);
+      t2 = setTimeout(() => { if (state === "bite") { status.textContent = t("gotaway"); blip(55); wait(); } }, 1000);
+    }
+    btn.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      if (state === "bite") {
+        clearTimeout(t2); caught++; blip(76);
+        const f = document.createElement("div"); f.className = "fishjump"; f.textContent = "🐟"; arena.appendChild(f); setTimeout(() => f.remove(), 1100);
+        status.textContent = t("fishCaught", caught);
+        if (caught >= 2) { state = "done"; btn.disabled = true; btn.textContent = t("twoFish"); bob.className = "bob"; hole.classList.remove("splash"); setTimeout(done, 900); }
+        else wait();
+      } else if (state === "wait") {
+        status.textContent = t("early");
+        blip(55);
+      }
+    });
+    wait();
+  },
+
+  walk(arena, status, done) {
+    const cv = document.createElement("canvas"); cv.className = "walkcv"; arena.appendChild(cv);
+    const c = cv.getContext("2d");
+    let w, h, s, gy;
+    function size() { const d = Math.min(2, devicePixelRatio || 1); w = arena.clientWidth; h = arena.clientHeight; cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0); s = h / 300; gy = h * .8; }
+    size(); addEventListener("resize", size);
+    const MS = [
+      { at: .02, y: "1989", e: "🏮", l: { en: "Gaya", hi: "गया" } }, { at: .2, y: "1996", e: "💍", l: { en: "Wedding", hi: "शादी" } },
+      { at: .36, y: "2000", e: "👦", l: { en: "Harshal", hi: "हर्षल" } }, { at: .43, y: "2004", e: "👶", l: { en: "Vatsal", hi: "वत्सल" } }, { at: .5, y: "2015", e: "❄️", l: { en: "Finland", hi: "फ़िनलैंड" } },
+      { at: .68, y: "2021", e: "🎉", l: { en: "50 & 50", hi: "पचास-पचास" } }, { at: .84, y: "2022", e: "🪂", l: { en: "Rhodes", hi: "रोड्स" } },
+      { at: .995, y: "2026", e: "💙", l: { en: "Thirty", hi: "तीस" } }];
+    const SKY = [[0, "#3b2350", "#f0a36a"], [.3, "#5a3060", "#ffc89a"], [.45, "#06122a", "#14473c"], [.62, "#0a1d3a", "#2a6a5a"], [.75, "#7ab8e0", "#e6f3fa"], [.85, "#4a8ad8", "#ffd09a"], [1, "#3b1f55", "#ff9a6a"]];
+    const hex = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
+    const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(",")})`; };
+    function skyAt(p) { let i = 0; while (i < SKY.length - 2 && p > SKY[i + 1][0]) i++; const [a, t1, b1] = SKY[i], [z, t2, b2] = SKY[i + 1]; const k = Math.min(1, Math.max(0, (p - a) / (z - a))); return [mix(t1, t2, k), mix(b1, b2, k)]; }
+    let D, speed, dist, vy, jy, dbl, lives, inv, got, obs, hearts, over, won, last, tm, shown, flash;
+    function reset() {
+      speed = 175 * s; D = speed * 42; dist = 0; vy = 0; jy = 0; dbl = false; lives = 3; inv = 0; got = 0; over = false; won = false; tm = 0; shown = -1; flash = null;
+      obs = []; hearts = [];
+      for (let x = 380 * s; x < D - 260 * s; x += rand(230, 390) * s) {
+        const p = x / D; obs.push({ x, w: rand(16, 24) * s, h: rand(14, 24) * s, k: p > .45 && p < .8 ? "ice" : p >= .8 ? "shell" : "rock" });
+        hearts.push({ x: x + rand(90, 140) * s, y: rand(35, 95) * s, got: false });
+      }
+      status.textContent = t2();
+    }
+    const t2 = () => t("walkHud", got);
+    function jump() {
+      if (over) { const sh = shown, d0 = sh >= 0 ? Math.max(0, MS[sh].at * D - 40 * s) : 0; reset(); dist = d0; shown = sh; obs = obs.filter(o => o.x > d0 + 150 * s); return; }
+      if (won) return;
+      if (jy <= 0) { vy = 560 * s; dbl = false; blip(67); } else if (!dbl) { vy = 470 * s; dbl = true; blip(72); }
+    }
+    arena.addEventListener("pointerdown", e => { e.preventDefault(); jump(); });
+    function person(x, mom, sw) {
+      c.lineCap = "round"; c.lineWidth = 4 * s;
+      if (!mom) {
+        c.strokeStyle = "#3d5f95";
+        c.beginPath(); c.moveTo(x, gy - jy - 26 * s); c.lineTo(x + sw * 7 * s, gy - jy); c.moveTo(x, gy - jy - 26 * s); c.lineTo(x - sw * 7 * s, gy - jy); c.stroke();
+        c.fillStyle = "#b5402c"; c.beginPath(); c.roundRect(x - 8 * s, gy - jy - 49 * s, 16 * s, 25 * s, 4 * s); c.fill();
+        c.fillStyle = "#f2c230"; c.fillRect(x - 4 * s, gy - jy - 49 * s, 8 * s, 3 * s);
+        c.fillStyle = "#c68a62"; c.beginPath(); c.arc(x, gy - jy - 57 * s, 7 * s, 0, 6.283); c.fill();
+        c.fillStyle = "#1c1c1c"; c.beginPath(); c.arc(x, gy - jy - 59 * s, 7.2 * s, Math.PI, 0); c.fill();
+        c.strokeStyle = "#111"; c.lineWidth = 1.2 * s; c.strokeRect(x - 1 * s, gy - jy - 58 * s, 4 * s, 3 * s); c.strokeRect(x + 4 * s, gy - jy - 58 * s, 3 * s, 3 * s);
+      } else {
+        const fl = Math.sin(tm * 7) * 4 * s;
+        c.fillStyle = "#1a1210"; c.beginPath(); c.ellipse(x - 3 * s, gy - jy - 47 * s, 6 * s, 12 * s, .3, 0, 6.283); c.fill();
+        c.fillStyle = "#1f5fd0"; c.beginPath();
+        c.moveTo(x - 6 * s, gy - jy - 46 * s); c.lineTo(x + 6 * s, gy - jy - 46 * s); c.lineTo(x + 10 * s, gy - jy - 1 * s);
+        c.quadraticCurveTo(x - 10 * s, gy - jy + 2 * s, x - 26 * s + fl, gy - jy - 6 * s + fl);
+        c.quadraticCurveTo(x - 16 * s, gy - jy - 20 * s - fl, x - 6 * s, gy - jy - 46 * s); c.fill();
+        c.fillStyle = "rgba(255,255,255,.18)"; c.beginPath(); c.moveTo(x + 2 * s, gy - jy - 44 * s); c.lineTo(x + 7 * s, gy - jy - 4 * s); c.lineTo(x + 4 * s, gy - jy - 4 * s); c.fill();
+        c.fillStyle = "#c98a64"; c.beginPath(); c.arc(x, gy - jy - 54 * s, 6.5 * s, 0, 6.283); c.fill();
+        c.fillStyle = "#1a1210"; c.beginPath(); c.arc(x - 1 * s, gy - jy - 56 * s, 7 * s, Math.PI * .95, Math.PI * 2.05); c.fill();
+        c.fillStyle = "#222"; c.fillRect(x, gy - jy - 56 * s, 6 * s, 2.6 * s);
+        c.fillStyle = "#b5402c"; c.beginPath(); c.arc(x, gy - jy - 52 * s, .9 * s, 0, 6.283); c.fill();
+      }
+    }
+    function couple(x) {
+      const sw = jy > 0 ? .3 : Math.sin(tm * 11), mx = x - 11 * s, dx = x + 12 * s;
+      if (inv > 0 && Math.floor(tm * 12) % 2) c.globalAlpha = .4;
+      c.fillStyle = "rgba(0,0,0,.25)"; c.beginPath(); c.ellipse(x, gy + 2 * s, 24 * s * (1 - Math.min(.6, jy / (200 * s))), 3 * s, 0, 0, 6.283); c.fill();
+      person(mx, true, sw); person(dx, false, -sw);
+      c.lineWidth = 3.4 * s; c.lineCap = "round";
+      c.strokeStyle = "#b5402c"; c.beginPath(); c.moveTo(dx - 6 * s, gy - jy - 45 * s); c.lineTo(x + 1 * s, gy - jy - 33 * s); c.stroke();
+      c.strokeStyle = "#1f5fd0"; c.beginPath(); c.moveTo(mx + 5 * s, gy - jy - 43 * s); c.lineTo(x - 1 * s, gy - jy - 33 * s); c.stroke();
+      c.fillStyle = "#c98a64"; c.beginPath(); c.arc(x, gy - jy - 33 * s, 2.4 * s, 0, 6.283); c.fill();
+      if (jy > 20 * s) { c.fillStyle = "#ff7a9c"; heartPath(c, x, gy - jy - 80 * s, 9 * s); }
+      c.globalAlpha = 1;
+    }
+    function draw() {
+      const p = Math.min(1, dist / D), [top, bot] = skyAt(p), cx = w * .3;
+      const g = c.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, top); g.addColorStop(1, bot); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      if (p > .45 && p < .66) { // aurora
+        c.globalCompositeOperation = "lighter"; c.globalAlpha = Math.min(1, (p - .45) * 20, (.66 - p) * 20) * .45;
+        for (let i = 0; i < 3; i++) { const ag = c.createLinearGradient(0, 20 * s, 0, 110 * s); ag.addColorStop(0, "rgba(60,255,170,0)"); ag.addColorStop(.5, i == 1 ? "rgba(150,110,255,.8)" : "rgba(60,255,170,.8)"); ag.addColorStop(1, "rgba(60,255,170,0)");
+          c.fillStyle = ag; c.beginPath(); c.moveTo(0, 60 * s); for (let x = 0; x <= w; x += 10) c.lineTo(x, (40 + i * 18) * s + Math.sin(x / (40 * s) + tm * .8 + i) * 14 * s); c.lineTo(w, 130 * s); c.lineTo(0, 130 * s); c.fill(); }
+        c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+      }
+      if (p > .45 && p < .66 || p < .1) { c.fillStyle = "#fff"; for (let i = 0; i < 40; i++) { c.globalAlpha = .3 + .5 * Math.abs(Math.sin(i * 7.3 + tm)); c.fillRect((i * 97.3) % w, (i * 41.7) % (gy * .6), 1.4, 1.4); } c.globalAlpha = 1; }
+      const sunY = gy - (p > .85 ? (1 - p) * 500 * s : 150 * s);
+      c.fillStyle = p > .45 && p < .66 ? "rgba(240,240,255,.85)" : "rgba(255,230,170,.9)"; c.beginPath(); c.arc(w * .78, sunY, 16 * s, 0, 6.283); c.fill();
+      [[.15, .45, "rgba(0,0,0,.22)", 46], [.4, .7, "rgba(0,0,0,.3)", 22]].forEach(([par, f, col, amp]) => {
+        c.fillStyle = col; c.beginPath(); c.moveTo(0, gy);
+        for (let x = 0; x <= w + 10; x += 8) c.lineTo(x, gy - amp * s * f - Math.sin((x + dist * par) / (70 * s)) * amp * .5 * s - Math.sin((x + dist * par) / (31 * s)) * 6 * s);
+        c.lineTo(w, gy); c.fill();
+      });
+      const snow = p > .45 && p < .8, sand = p >= .8;
+      c.fillStyle = snow ? "#e9f2f8" : sand ? "#e2c08e" : "#6a4a36"; c.fillRect(0, gy, w, h - gy);
+      c.fillStyle = snow ? "#c8dbe8" : sand ? "#c9a26e" : "#53392a";
+      for (let x = -((dist * 1) % (40 * s)); x < w; x += 40 * s) c.fillRect(x, gy + 6 * s, 16 * s, 2 * s);
+      MS.forEach(m => {
+        const sx = m.at * D - dist + cx + 60 * s; if (sx < -60 || sx > w + 60) return;
+        c.fillStyle = "#5a3a22"; c.fillRect(sx - 1.5 * s, gy - 46 * s, 3 * s, 46 * s);
+        c.fillStyle = "#f3d9a4"; c.beginPath(); c.roundRect(sx - 24 * s, gy - 66 * s, 48 * s, 22 * s, 4 * s); c.fill();
+        c.fillStyle = "#3a2410"; c.font = `600 ${11 * s}px Outfit, Mukta, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(m.y, sx, gy - 55 * s);
+        c.font = `${18 * s}px serif`; c.fillText(m.e, sx, gy - 82 * s);
+      });
+      obs.forEach(o => {
+        const sx = o.x - dist + cx; if (sx < -40 || sx > w + 40) return;
+        if (o.k === "rock") { c.fillStyle = "#6f6a66"; c.beginPath(); c.ellipse(sx + o.w / 2, gy - o.h / 2 + 2 * s, o.w / 2, o.h / 2 + 2 * s, 0, Math.PI, 0); c.fill(); c.fillStyle = "#8d8781"; c.beginPath(); c.ellipse(sx + o.w * .4, gy - o.h * .6, o.w * .2, o.h * .15, 0, 0, 6.283); c.fill(); }
+        else if (o.k === "ice") { c.fillStyle = "#9fd4ef"; c.fillRect(sx, gy - o.h, o.w, o.h); c.fillStyle = "rgba(255,255,255,.7)"; c.fillRect(sx + 2 * s, gy - o.h + 2 * s, o.w * .3, o.h * .5); }
+        else { c.fillStyle = "#f0a0a0"; c.beginPath(); c.moveTo(sx, gy); c.lineTo(sx + o.w / 2, gy - o.h); c.lineTo(sx + o.w, gy); c.fill(); }
+      });
+      hearts.forEach(hh => { if (hh.got) return; const sx = hh.x - dist + cx; if (sx < -20 || sx > w + 20) return; c.fillStyle = "#ff6b8b"; heartPath(c, sx, gy - hh.y - 6 * s + Math.sin(tm * 4 + hh.x) * 3 * s, 12 * s); });
+      couple(cx);
+      c.textAlign = "left"; c.textBaseline = "top"; c.fillStyle = "#fff"; c.font = `500 ${15 * s}px Outfit, Mukta, sans-serif`;
+      c.shadowColor = "rgba(0,0,0,.5)"; c.shadowBlur = 6;
+      c.fillText(String(Math.min(2026, Math.round(1989 + p * 37))), 12 * s, 10 * s);
+      c.textAlign = "right"; c.fillText("❤".repeat(lives) + "♡".repeat(3 - lives), w - 12 * s, 10 * s);
+      if (flash && flash.life > 0) { c.textAlign = "center"; c.font = `600 ${20 * s}px Cormorant Garamond, Tiro Devanagari Hindi, serif`; c.globalAlpha = Math.min(1, flash.life); c.fillText(flash.txt, w / 2, 40 * s); c.globalAlpha = 1; }
+      if (over || won) { c.fillStyle = "rgba(10,6,20,.55)"; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle"; c.font = `500 ${20 * s}px Cormorant Garamond, Tiro Devanagari Hindi, serif`; c.fillText(t(won ? "walkWin" : "walkOver"), w / 2, h * .42); }
+      c.shadowBlur = 0;
+    }
+    function step(now) {
+      if (!arena.isConnected) return;
+      const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; tm += dt;
+      if (!over && !won) {
+        dist += speed * dt;
+        vy -= 1500 * s * dt; jy = Math.max(0, jy + vy * dt); if (jy === 0) { vy = 0; dbl = false; }
+        if (inv > 0) inv -= dt;
+        const cx = w * .3, L0 = cx - 20 * s, R0 = cx + 18 * s, bottom = gy - jy;
+        obs.forEach(o => { const sx = o.x - dist + cx; if (inv <= 0 && sx < R0 && sx + o.w > L0 && bottom > gy - o.h + 3 * s) { lives--; inv = 1.3; blip(48); if (navigator.vibrate) navigator.vibrate(80); if (lives <= 0) over = true; } });
+        hearts.forEach(hh => { const sx = hh.x - dist + cx; if (!hh.got && Math.abs(sx - cx) < 22 * s && Math.abs((gy - hh.y) - (gy - jy - 35 * s)) < 34 * s) { hh.got = true; got++; note(76 + (got % 5) * 2, .6, .12); status.textContent = t2(); } });
+        const mi = MS.findIndex((m, i) => i > shown && dist >= m.at * D);
+        if (mi >= 0) { shown = mi; flash = { txt: MS[mi].e + " " + L(MS[mi].l), life: 2.2 }; note(79, 1.2, .1); }
+        if (flash) flash.life -= dt;
+        if (dist >= D) { won = true; done(); }
+      }
+      draw();
+      requestAnimationFrame(step);
+    }
+    reset(); requestAnimationFrame(step);
+  },
+
+  sail(arena, status, done) {
+    arena.classList.add("sea");
+    arena.innerHTML = `<div class="sunball"></div><div class="glint"></div><div class="waves"></div>
+      <svg class="rope" preserveAspectRatio="none"><line id="rope" stroke="rgba(255,255,255,.55)" stroke-width="1" stroke-dasharray="3 3"/></svg>
+      <span class="tapnote"></span><span class="altitude" id="altitude"></span><div class="kite" id="kite"><span>🪂</span></div><div class="boat">⛵</div>`;
+    arena.querySelector(".tapnote").textContent = t("tapClimb");
+    const kite = arena.querySelector("#kite"), altitudeEl = arena.querySelector("#altitude"), rope = arena.querySelector("#rope");
+    let altitude = 0, timer;
+    status.textContent = t("climb");
+    function update() {
+      const h = arena.clientHeight, w = arena.clientWidth, py = altitude / 500 * h * .62;
+      altitudeEl.textContent = altitude + " " + t("ft");
+      kite.style.transform = `translate3d(0, ${-py}px, 0)`;
+      rope.setAttribute("x1", w / 2); rope.setAttribute("y1", h * .9 - 25);
+      rope.setAttribute("x2", w / 2); rope.setAttribute("y2", h * .9 - py - 8);
+    }
+    arena.addEventListener("pointerdown", e => {
+      if (altitude >= 500) return;
+      e.preventDefault();
+      altitude = Math.min(500, altitude + 20);
+      blip(64 + Math.floor(altitude / 50));
+      update();
+      if (altitude >= 500) { clearInterval(timer); status.textContent = t("made"); setTimeout(done, 700); }
+    });
+    timer = setInterval(() => {
+      altitude = Math.max(0, altitude - 8);
+      update();
+      if (altitude === 0) status.textContent = t("sink");
+    }, 180);
+    update();
+  }
+};
+
+/* ---------- build the reel ---------- */
+const [MY, MM, MD] = CFG.married;
+const intro = addScene("intro", "", "",
+  `<div class="sub rv" style="--d:.2" id="iSub"></div>
+   <h1 class="shimmer" id="iTitle"></h1>
+   <div class="years rv" style="--d:1.4">${MY} — ${MY + 30}</div>
+   <div class="langpick rv" style="--d:1.7" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="hi">हिंदी</button></div>
+   <button class="begin rv" style="--d:1.9" id="begin"></button>
+   <div class="tiny rv" style="--d:2.4" id="iFrom"></div>`,
+  { year: "", fx: "stars", before: `<div class="moon"></div>`, hint: true });
+bind($("#iSub"), () => t("sub"));
+bind($("#iTitle"), () => {
+  const s = L(CFG.title);
+  // Devanagari letters must stay joined, so Hindi animates word by word
+  const parts = LANG === "hi" ? s.split(/(\s+)/) : [...s];
+  let i = 0;
+  return parts.map(c => /^\s+$/.test(c) ? " " : `<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join("");
+}, "html");
+bind($("#begin"), () => t("begin"));
+bind($("#iFrom"), () => t("withlove", L(CFG.from)));
+intro.querySelectorAll(".langpick button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+
+let chapterNo = 0;
+CHAPTERS.forEach((c, index) => {
+  chapterNo++;
+  const bg = bgFor(c);
+  const no = chapterNo;
+  let media = "";
+  if (c.photos && c.photos.length > 1) {
+    media = `<div class="pwrap"><div class="stack">${c.photos.slice().reverse().map(p => polaroidHTML(p.src, c.wide ? " wide" : "", p.pos || c.pos, c.emoji, L(c.title))).join("")}</div></div><div class="stack-hint rv" style="--d:1.2"></div>`;
+  } else if (c.photo || (c.photos && c.photos[0])) {
+    media = `<div class="pwrap">${polaroidHTML(c.photo || c.photos[0].src, c.wide ? " wide" : "", c.pos, c.emoji, L(c.title))}</div>`;
+  } else media = `<div class="emoji rv" style="--d:.2">${c.emoji}</div>`;
+
+  let body;
+  if (c.poem) {
+    body = `<div class="poem">${c.poem.map((l, i) => `<div class="pl rv" style="--d:${(.7 + i * .45).toFixed(2)}"><div class="h">${esc(l[0])}</div><div class="e">${esc(l[1])}</div></div>`).join("")}</div>
+            <div class="poem-sig rv" style="--d:${(.9 + c.poem.length * .45).toFixed(2)}">${esc(c.poemSig || "")}</div>`;
+    media = "";
+  } else {
+    body = `<p data-base=".9s"></p>` + (c.quote ? `<div class="quote rv" style="--d:2.6">“${esc(c.quote)}”<small class="qby"></small></div>` : "");
+  }
+
+  const scene = addScene("", bg.css, bg.cls,
+    `<div class="eyebrow rv" style="--d:.1"></div>${media}<h2 data-base=".45s"></h2>${body}`,
+    { year: c.year, fx: c.fx, aurora: c.aurora, chapter: true, hint: true });
+  bind(scene.querySelector(".eyebrow"), () => `${t("chapter")} ${String(no).padStart(2, "0")} · ${L(c.year)}${c.place ? " · " + L(c.place) : ""}`);
+  bind(scene.querySelector("h2"), () => L(c.title), "words");
+  if (!c.poem) bind(scene.querySelector("p"), () => L(c.text), "words");
+  const caps = [...scene.querySelectorAll(".polaroid .cap")];
+  if (c.photos && c.photos.length > 1) caps.forEach((el, i) => { const p = c.photos[c.photos.length - 1 - i]; bind(el, () => L(p.caption || c.caption || c.year)); });
+  else caps.forEach(el => bind(el, () => L(c.caption || c.year)));
+  const qb = scene.querySelector(".qby"); if (qb) bind(qb, () => LANG === "hi" ? "— पापा" : "— Dad");
+  const sh = scene.querySelector(".stack-hint"); if (sh) bind(sh, () => t("flip"));
+  const stack = scene.querySelector(".stack");
+  if (stack) stack.addEventListener("click", () => {
+    const top = stack.lastElementChild; if (!top || top.classList.contains("out")) return;
+    top.classList.add("out"); blip(67);
+    setTimeout(() => { top.classList.remove("out"); stack.prepend(top); }, 380);
+  });
+  tilt(scene);
+
+  if (c.game) {
+    const gameScene = addScene("", bg.css, bg.cls,
+      `<div class="eyebrow rv" style="--d:.1"></div>
+       <h2 data-base=".3s"></h2>
+       <p data-base=".6s"></p>
+       <div class="arena rv${c.game.type === "aurora" ? " sky" : c.game.type === "walk" ? " walk" : ""}" style="--d:.9">${c.game.type === "aurora" ? `<div class="aurora"><i></i><i></i><i></i></div><div class="treeline"></div>` : ""}</div>
+       <div class="status rv" style="--d:1.1"></div>`,
+      { year: c.year, fx: c.fx, hint: false });
+    bind(gameScene.querySelector(".eyebrow"), () => `${t("minigame")} · ${L(c.year)}`);
+    bind(gameScene.querySelector("h2"), () => L(c.game.title), "words");
+    bind(gameScene.querySelector("p"), () => L(c.game.blurb), "words");
+    const arena = gameScene.querySelector(".arena");
+    const status = gameScene.querySelector(".status");
+    bind(status, () => arena._started ? status.textContent : t("ready"));
+    withStart(arena, () => { arena._started = true; GAMES[c.game.type](arena, status, () => win(gameScene)); });
+  }
+});
+
+/* finale scenery: Aegean sunset, whitewashed village with blue domes */
+function villageSVG() {
+  let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const base = x => 92 - 38 * Math.exp(-Math.pow((x - 210) / 150, 2)) - 6 * Math.sin(x / 23);
+  let back = "", front = "", wins = "";
+  let cliff = "M0 120 ";
+  for (let x = 0; x <= 400; x += 10) cliff += `L${x} ${base(x) + 6} `;
+  cliff += "L400 120Z";
+  for (let x = -6; x < 400;) {
+    const w = 14 + r() * 16, h = 12 + r() * 20, y = base(x + w / 2) - h - 6;
+    back += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(h + 14).toFixed(1)}" fill="#c9a3b4"/>`;
+    x += w - 2;
+  }
+  let i = 0;
+  for (let x = -4; x < 400; i++) {
+    const w = 18 + r() * 18, h = 14 + r() * 22, y = base(x + w / 2) - h + 4;
+    front += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(h + 30).toFixed(1)}" fill="#f2d8d2"/><rect x="${(x + w - 5).toFixed(1)}" y="${y.toFixed(1)}" width="5" height="${(h + 30).toFixed(1)}" fill="#d9b2bb"/>`;
+    if (i === 4 || i === 10) {
+      const cx = x + w / 2, rr = w * .38;
+      front += `<path d="M${(cx - rr).toFixed(1)} ${y.toFixed(1)} A${rr.toFixed(1)} ${rr.toFixed(1)} 0 0 1 ${(cx + rr).toFixed(1)} ${y.toFixed(1)}Z" fill="#2f5fa8"/><rect x="${(cx - .6).toFixed(1)}" y="${(y - rr - 7).toFixed(1)}" width="1.2" height="7" fill="#2f5fa8"/><rect x="${(cx - 2.5).toFixed(1)}" y="${(y - rr - 5).toFixed(1)}" width="5" height="1.2" fill="#2f5fa8"/>`;
+    }
+    const nw = 1 + Math.floor(r() * 2);
+    for (let k = 0; k < nw; k++) wins += `<rect class="win" x="${(x + 4 + k * (w / 2 - 2)).toFixed(1)}" y="${(y + 5 + r() * (h - 10)).toFixed(1)}" width="3.4" height="4.6" rx=".8"/>`;
+    x += w + r() * 3;
+  }
+  return `<svg class="village" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2b4e"/><stop offset="1" stop-color="#1a1226"/></linearGradient></defs>
+    ${back}<path d="${cliff}" fill="url(#cl)"/>${front}${wins}</svg>`;
+}
+
+const now = new Date();
+const daysMarried = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(MY, MM - 1, MD)) / 86400000);
+const isToday = now.getMonth() === MM - 1 && now.getDate() === MD;
+const finale = addScene("finale", "", "",
+  `<div class="lights-wrap" id="lw">
+     <div class="eyebrow rv" style="--d:.2" id="fEye"></div>
+     <h2 data-base=".5s" id="fTitle"></h2>
+     <div class="lhint rv" style="--d:1.2" id="fHint"></div>
+     <div class="lights rv" style="--d:1.5" id="lights" aria-label="Light the anniversary sky"></div>
+   </div>
+   <div class="reveal" id="reveal" aria-live="polite">
+     ${isToday ? `<div class="today" id="fToday"></div>` : ""}
+     <div class="big">30</div>
+     <div class="days" id="fDays"></div>
+     <p class="msg" id="fMsg"></p>
+     <div class="sign" id="fSign"></div>
+     <button class="heartbtn" id="heartbtn"></button>
+   </div>`,
+  { year: { en: "30 years", hi: "30 साल" }, fx: "dust", hint: false,
+    before: `<div class="scenery"><div class="cloud" style="top:30%;left:8%;width:180px"></div><div class="cloud" style="top:38%;left:55%;width:240px;animation-duration:80s;animation-direction:reverse"></div><div class="cloud" style="top:47%;left:20%;width:140px;height:10px;opacity:.7"></div>
+      <div class="sun"></div><div class="sea2"></div>${villageSVG()}</div>` });
+bind($("#fEye"), () => t("thirty"));
+bind($("#fTitle"), () => t("lightTitle"), "words");
+bind($("#fHint"), () => t("lightHint"));
+bind($("#fToday"), () => t("today"));
+let dayShown = 0;
+bind($("#fDays"), () => t("days", Math.round(dayShown).toLocaleString(LANG === "hi" ? "en-IN" : "en-US")), "html");
+bind($("#fMsg"), () => L(CFG.finalMessage), "words");
+bind($("#fSign"), () => "— " + L(CFG.from));
+bind($("#heartbtn"), () => t(finale._sent ? "sent" : "send"));
+function signDelay() { const n = L(CFG.finalMessage).split(" ").length; return (1.3 + n * .045 + .4).toFixed(2) + "s"; }
+
+const lights = finale.querySelector("#lights");
+const winEls = [...finale.querySelectorAll(".village .win")].sort(() => Math.random() - .5);
+for (let i = 0; i < 30; i++) {
+  const y = MY + 1 + i;
+  const cell = document.createElement("button");
+  cell.type = "button";
+  cell.className = "cell";
+  cell.textContent = "’" + String(y).slice(-2);
+  cell.setAttribute("aria-label", String(y));
+  lights.appendChild(cell);
+}
+let painting = false, litCount = 0;
+function light(cell) {
+  if (!cell || cell.classList.contains("on") || finale._done) return;
+  cell.classList.add("on"); litCount++;
+  const r = cell.getBoundingClientRect(); lantern(r.left + r.width / 2, r.top + r.height / 2);
+  const idx = [...lights.children].indexOf(cell);
+  note([60, 62, 64, 67, 69, 72][idx % 6] + (idx % 12 >= 6 ? 12 : 0), 1.4, .14);
+  const per = Math.ceil(winEls.length / 30);
+  winEls.slice((litCount - 1) * per, litCount * per).forEach(w => w.classList.add("lit"));
+  if (litCount >= 30) finish();
+}
+function finish() {
+  finale._done = true;
+  winEls.forEach(w => w.classList.add("lit"));
+  setTimeout(() => {
+    $("#lw").style.display = "none";
+    const rv = finale.querySelector("#reveal");
+    rv.style.setProperty("--sd", signDelay());
+    rv.classList.add("show");
+    addStar(); fanfare(); fireworks(7); hearts(60);
+    const daysEl = I18N.find(b => b.el.id === "fDays"), t0 = performance.now();
+    (function count(nw) { const k = Math.min(1, (nw - t0) / 2600); dayShown = daysMarried * (1 - Math.pow(1 - k, 3)); paint(daysEl); if (k < 1) requestAnimationFrame(count); })(t0);
+  }, 600);
+}
+lights.addEventListener("pointerdown", e => { startAudio(); painting = true; e.preventDefault(); light(e.target.closest(".cell")); });
+lights.addEventListener("pointermove", e => { if (!painting) return; const el = document.elementFromPoint(e.clientX, e.clientY); light(el && el.closest && el.closest(".cell")); });
+addEventListener("pointerup", () => painting = false);
+addEventListener("pointercancel", () => painting = false);
+lights.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); light(e.target.closest(".cell")); } });
+
+$("#heartbtn").addEventListener("click", () => {
+  hearts(90); fireworks(2.5); fanfare();
+  finale._sent = true; paint(I18N.find(b => b.el.id === "heartbtn"));
+});
+
+$("#begin").addEventListener("click", () => {
+  startAudio();
+  fanfare();
+  go(1);
+  hud.classList.add("on");
+});
+
+addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("button")) return;
+  const cur = scenes.findIndex(s => s._current);
+  if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+});
+
+/* ---------- timeline rail ---------- */
+const chapterScenes = scenes.filter(s => s._chapter).concat(finale);
+chapterScenes.forEach((s, i) => {
+  const top = (i / (chapterScenes.length - 1) * 100) + "%";
+  const d = document.createElement("button");
+  d.className = "dot"; d.type = "button"; d.style.top = top;
+  d.addEventListener("click", () => go(scenes.indexOf(s)));
+  const lb = document.createElement("span"); lb.className = "lbl"; lb.style.top = top;
+  rail.append(d, lb); s._dot = d; s._lbl = lb;
+});
+function buildRailLabels() { chapterScenes.forEach(s => { if (s._lbl) { s._lbl.textContent = s._year(); s._dot.setAttribute("aria-label", s._year()); } }); }
+function updateRail(scene) {
+  let ci = -1;
+  const idx = scenes.indexOf(scene);
+  chapterScenes.forEach((s, i) => { if (scenes.indexOf(s) <= idx) ci = i; });
+  chapterScenes.forEach((s, i) => { s._dot.classList.toggle("past", i < ci); s._dot.classList.toggle("cur", i === ci); s._lbl.classList.toggle("on", i === ci); });
+  $("#railFill").style.height = ci < 0 ? 0 : (ci / (chapterScenes.length - 1) * 100) + "%";
+  rail.classList.toggle("on", idx > 0);
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    scenes.forEach(s => s._current = false);
+    const sc = entry.target;
+    sc._current = true;
+    sc.classList.add("in");
+    const index = scenes.indexOf(sc);
+    yearHud.textContent = sc._year();
+    prog.style.transform = `scaleX(${(index + 1) / scenes.length})`;
+    setAmbient(sc._fx);
+    if (index > 0) hud.classList.add("on");
+    updateRail(sc);
+    const nxt = scenes[index + 1]; if (nxt) nxt.querySelectorAll("img").forEach(im => im.loading = "eager");
+  });
+}, { root: reel, threshold: 0.6 });
+
+addEventListener("resize", sizeAll);
+sizeAll();
+setLang(LANG);
+scenes.forEach(scene => observer.observe(scene));
+intro._current = true;
+setAmbient("stars");
+requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add("in")));
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
